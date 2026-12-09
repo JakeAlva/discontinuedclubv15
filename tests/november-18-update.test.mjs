@@ -8,11 +8,9 @@ import { mountainDewFlaminHotHistoryReport } from '../scripts/mountain-dew-flami
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 
-test('Arctic Berry relisting retains discounted direct checkout and redirects both old IDs', async () => {
+test('sold Arctic Berry retains its redirect history and out-of-stock page', async () => {
   const item = findCatalogItem('407373107823');
-  assert.equal(directPriceCents(item), 2122);
-  assert.equal(priceLookupKey(item), 'dc_407373107823_direct');
-  assert.equal(item.shippingWeightOz, 16);
+  assert.equal(item, undefined);
   const target = '/products/red-bull-festive-edition-arctic-berry-8-4-oz-single-can-407373107823.html';
   const redirects = await read('_redirects');
   for (const id of ['407297979026', '407345586271']) {
@@ -22,13 +20,15 @@ test('Arctic Berry relisting retains discounted direct checkout and redirects bo
     }
     assert.ok(!(await read('dist/sitemap-products.xml')).includes(id));
   }
-  const html = await read(`dist${target}`);
-  assert.match(html, /data-add-to-cart="407373107823"/);
-  assert.match(html, /https:\/\/www.ebay.com\/itm\/407373107823/);
+  const soldTarget = target.replace('/products/', '/sold/');
+  assert.ok(redirects.includes(`${target}  ${soldTarget}  301`));
+  const html = await read(`dist${soldTarget}`);
+  assert.match(html, /OutOfStock/);
+  assert.doesNotMatch(html, /data-add-to-cart/);
 });
 
 test('live inventory preserves Alani website-sale deductions after the catalog refresh', async () => {
-  const quantities = { '407329572793': 3, '407332173468': 2, '407343435479': 4, '407373107823': 1 };
+  const quantities = { '407329572793': 3, '407332173468': 2, '407343435479': 3 };
   const items = Object.keys(quantities).map(findCatalogItem);
   const stripe = { prices: { list: async () => ({ has_more: false, data: items.map((item) => ({
     lookup_key: priceLookupKey(item), currency: 'usd', unit_amount: directPriceCents(item),

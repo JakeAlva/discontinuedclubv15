@@ -27,7 +27,7 @@ test('November 20 additions preserve the advertised price, quantity and direct d
     assert.ok(html.includes('uniform-drinks-20261120'));
     assert.ok((await read('sitemap-products.xml')).includes(entry['g:link']));
   }
-  assert.equal(findCatalogItem('bloom-pear-scare').preorder.shipDate, '2026-11-30');
+  assert.equal(findCatalogItem('bloom-pear-scare').preorder, undefined);
   assert.equal(directPriceCents(findCatalogItem('bloom-pear-scare')), 799);
   assert.equal(findCatalogItem('407321244836').directCheckoutEnabled, false);
 });

@@ -17,7 +17,7 @@ test('journal search combines words, accent-insensitive names, brand and evidenc
   assert.equal(selectReports(data, { ...base, q: 'cafe', brand: 'Red Bull' }).total, 0);
   const rumors = selectReports(data, { ...base, status: 'rumor' });
   assert.ok(rumors.items.every((report) => report.statusKey === 'rumor'));
-  const newest = [...data].sort((a, b) => b.date.localeCompare(a.date) || a.product.localeCompare(b.product, 'en'));
+  const newest = [...data].sort((a, b) => (b.editionDate || b.date).localeCompare(a.editionDate || a.date) || a.product.localeCompare(b.product, 'en'));
   assert.equal(selectReports(data, base).items[0].slug, newest[0].slug);
   const alphabetical = selectReports(data, { ...base, sort: 'az' }).items.map((report) => report.product);
   assert.deepEqual(alphabetical, [...alphabetical].sort((a, b) => a.localeCompare(b, 'en')));

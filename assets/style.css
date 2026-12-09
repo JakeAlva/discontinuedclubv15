@@ -1290,6 +1290,16 @@ footer { padding: 0 0 34px; background: var(--ink); color: #fff; }
 .article-products h2 { font-size: 24px; line-height: 1.2; margin: 8px 0 14px; letter-spacing: 0; }
 .article-products-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
 .article-product { min-width: 0; border: 1px solid #dce2df; border-radius: 6px; background: white; overflow: hidden; }
+.club-mascot-band { border-block: 1px solid #dce2df; background: #f1f5f2; }
+.club-mascot-inner { display: grid; grid-template-columns: 180px minmax(0, 600px); justify-content: center; align-items: center; gap: 36px; }
+.club-mascot-inner > img { display: block; width: 180px; height: auto; }
+.club-mascot-inner h2 { font-size: 26px; line-height: 1.2; letter-spacing: 0; margin: 8px 0 12px; }
+.club-mascot-inner p { font-size: 16px; line-height: 1.6; }
+@media (max-width: 600px) {
+  .club-mascot-inner { grid-template-columns: 1fr; gap: 20px; }
+  .club-mascot-inner > img { width: 130px; }
+  .club-mascot-inner h2 { font-size: 24px; }
+}
 .article-product img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: contain; }
 .article-product > div { padding: 14px; }
 .article-product h3 { font-size: 16px; line-height: 1.4; margin: 0 0 12px; overflow-wrap: anywhere; letter-spacing: 0; }

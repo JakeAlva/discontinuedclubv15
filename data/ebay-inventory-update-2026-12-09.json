@@ -1,0 +1,16 @@
+{
+  "checkedOn": "2026-12-09",
+  "source": "Signed-in eBay My eBay Active (81 listing rows, 100 per page), Orders and original item pages",
+  "activeEbayRows": 81,
+  "removedButNotSold": {"id":"406738017949","reason":"eBay Food policy removal","websiteOnly":true,"quantity":1},
+  "newListings": [{"id":"407422851171","ebayPriceCents":6999,"quantity":1},{"id":"407418246019","ebayPriceCents":6999,"quantity":1},{"id":"407418186033","ebayPriceCents":6999,"quantity":2}],
+  "relisted": {"websiteId":"407329572793","ebayItemId":"407413063604","quantity":6,"ebayPriceCents":1299,"preserveWebsiteUrlAndReviewHistory":true},
+  "stockChanges": [{"id":"407343435479","from":4,"to":3},{"id":"407203121847","from":2,"to":1}],
+  "confirmedSoldOut": ["407365194694","407373107823","407203191955","406738141008","407064120905"],
+  "soldBeforeWebsiteListing": {"id":"407418234464","soldOn":"2026-12-08","lastListedPriceCents":6999,"size":"4XL","websiteStatus":"OutOfStock"},
+  "siteExclusive": {"id":"bloom-pear-scare","quantity":10,"directPriceCents":799,"preorder":false,"source":"Owner confirmation December 9, 2026","preserveClosedBatchLedger":true},
+  "unchangedExistingPrices": true,
+  "directDiscountPercent": 3.5,
+  "ebayChangesMade": true,
+  "ebayChangeNote": "Owner requested ending the zero-bid Tampa auction 407422713726. Owner then created fixed-price replacement 407422851171 at $69.99 plus shipping with offers. No duplicate published."
+}

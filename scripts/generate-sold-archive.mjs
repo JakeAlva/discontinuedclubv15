@@ -31,6 +31,7 @@ const publicItems = soldItems.map((item) => ({
   price: item.price,
   priceLabel: item.priceLabel,
   brand: item.brand,
+  detail: item.detail,
   soldOut: item.soldOut,
   image: item.imageUrl ? `${item.id}.webp` : null,
   slug: `${slugify(item.name)}-${item.id}`,
@@ -66,7 +67,7 @@ function productPage(item) {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: item.name,
-    description,
+    description: item.detail ? `${description} ${item.detail}` : description,
     image: imageUrl,
     sku: item.id,
     brand: { '@type': 'Organization', name: item.brand || 'Discontinued Club' }
@@ -108,7 +109,7 @@ function productPage(item) {
         <div class="sold-product-copy">
           <div class="sold-status${item.availableAgain ? ' available' : ''}">${status}</div>
           <div class="product-category">${category.label}</div>
-          <h1>${escapeHtml(item.name)}</h1>
+          <h1>${escapeHtml(item.name)}</h1>${item.detail ? `\n          <p>${escapeHtml(item.detail)}</p>` : ''}
           <p class="sold-product-lead">${activeItem ? 'We have a current listing for this product. Follow the link below for its latest price and availability.' : 'This product is currently unavailable. Leave a restock request and Jacob can email you personally if another one becomes available. A request is not a reservation or a promise that it will return.'}</p>
           <div class="sold-facts">
             <div><strong>Availability</strong><span>${status}</span></div>

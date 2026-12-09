@@ -15,7 +15,7 @@ const todaySales = JSON.parse(await read('data/store-sales-update-2026-10-26.jso
 const october27Sales = JSON.parse(await read('data/store-sales-update-2026-10-27.json'));
 const current = new Map(currentSnapshot.map(([id, price, quantity]) => [id, { price, quantity }]));
 const soldIds = new Set([...sales.soldOut, ...latestSales.soldOut, ...todaySales.soldOut, ...october27Sales.soldOut].map((item) => item.id));
-const active = audit.activeSnapshot.filter(([id]) => !soldIds.has(id) && !novemberUpdate.removedIds.includes(id) && !november16Update.removedIds.includes(id));
+const active = audit.activeSnapshot.filter(([id]) => current.has(currentListingId(id)));
 const slug = (item) => `${item.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${item.id}.html`;
 
 test('October 19 listings reflect subsequent verified sales and relistings', () => {
@@ -28,7 +28,7 @@ test('October 19 listings reflect subsequent verified sales and relistings', () 
     assert.equal(maxQuantity(item), current.get(id)?.quantity ?? quantity, `${id} quantity`);
   }
   assert.equal(categories.all.count, currentSnapshot.length + catalog.filter((item) => item.websiteOnly).length);
-  assert.equal(categories.drinks.count, 44 + catalog.filter((item) => item.websiteOnly && item.category === 'drinks').length);
+  assert.equal(categories.drinks.count, 42);
   assert.equal(categories.home.count, 3);
   assert.equal(categories['kids-shoes'].count, 10);
   assert.equal(catalog.at(-1).id, '406760868081');
@@ -41,6 +41,7 @@ test('new listings have matching prices, weights, schema, feed entries and clear
   const sitemap = await read('dist/sitemap-products.xml');
   for (const original of audit.additions) {
     const record = { ...original, id: currentListingId(original.id) };
+    if (!current.has(record.id)) continue;
     const item = catalog.find((row) => row.id === record.id);
     const currentDirectCents = Math.round(current.get(record.id).price * 0.965);
     assert.equal(item.category, record.category);

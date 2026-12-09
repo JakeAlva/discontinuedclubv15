@@ -6,8 +6,9 @@ import { createPreorderInventory, preorderForCart, preorderOpen, openPreorderChe
 import { readInventory } from '../netlify/functions/inventory.mjs';
 import { serializeCatalogModule } from '../lib/catalog-file.mjs';
 import cancelPreorder from '../netlify/functions/preorder-cancel.mjs';
+import { findPreorderSettlementItem } from '../lib/preorder-history.mjs';
 
-const item = catalog.find((entry) => entry.id === 'bloom-pear-scare');
+const item = findPreorderSettlementItem('bloom-pear-scare');
 const now = () => Date.parse('2026-11-19T18:00:00Z');
 function fixture() {
   const rows = new Map();
@@ -194,8 +195,9 @@ test('public inventory uses reservations and never exposes private claim records
   const f = fixture();
   f.stripe.prices = { list: async () => ({ data: [{ currency: 'usd', unit_amount: 799, lookup_key: priceLookupKey(item), product: { active: true, metadata: { dc_stock: '12' } } }] }) };
   await f.inventory.reserve(item, 2, f.stripe);
-  assert.deepEqual(await readInventory(f.stripe, [item], f.inventory), [{ id: item.id, quantity: 10 }]);
-  assert.deepEqual(await readInventory(f.stripe, [item]), [{ id: item.id, quantity: null }]);
+  const openItem = { ...item, preorder: { ...item.preorder, closesAt: '2099-11-30T06:00:00Z' } };
+  assert.deepEqual(await readInventory(f.stripe, [openItem], f.inventory), [{ id: item.id, quantity: 10 }]);
+  assert.deepEqual(await readInventory(f.stripe, [openItem]), [{ id: item.id, quantity: null }]);
 });
 
 test('website-only product survives catalog serialization with its preorder contract', () => {
@@ -205,13 +207,20 @@ test('website-only product survives catalog serialization with its preorder cont
   assert.match(serialized, /"preorder":/);
 });
 
-test('generated product page and merchant feed identify preorder without invented eBay offers', async () => {
+test('Pear Scare is regular stock while its closed preorder remains settleable', async () => {
+  const current = catalog.find((entry) => entry.id === item.id);
+  assert.equal(current.preorder, undefined);
+  assert.equal(current.maxQuantity, 10);
+  assert.equal(preorderForCart([{ item: current, quantity: 1 }, { item: catalog[0], quantity: 1 }]), null);
+  assert.equal(preorderOpen(item), false);
+  assert.equal(findPreorderSettlementItem('unknown'), undefined);
   const page = await readFile(new URL('../products/bloom-pear-scare-12-oz-single-can-bloom-pear-scare.html', import.meta.url), 'utf8');
-  assert.match(page, /schema.org\/PreOrder/);
-  assert.match(page, /Expected to ship November 30, 2026/);
-  assert.doesNotMatch(page, /ebay.com\/itm\/bloom-pear-scare|Save \$0\.00|same-day carrier drop-off/);
+  assert.match(page, /schema.org\/InStock/);
+  assert.doesNotMatch(page, /Expected to ship November 30, 2026|schema.org\/PreOrder/);
+  assert.doesNotMatch(page, /ebay.com\/itm\/bloom-pear-scare|Save \$0\.00|Expected to ship November/);
+  for (const id of ['__proto__', 'constructor', 'toString']) assert.equal(findPreorderSettlementItem(id), undefined);
   const feed = await readFile(new URL('../google-merchant-feed.xml', import.meta.url), 'utf8');
   const entry = feed.match(/<item>\s*<g:id>dc-bloom-pear-scare<\/g:id>[\s\S]*?<\/item>/)[0];
-  assert.match(entry, /<g:availability>preorder<\/g:availability>/);
-  assert.match(entry, /2026-11-30T00:00:00-06:00/);
+  assert.match(entry, /<g:availability>in_stock<\/g:availability>/);
+  assert.doesNotMatch(entry, /2026-11-30T00:00:00-06:00/);
 });

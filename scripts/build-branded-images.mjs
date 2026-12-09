@@ -24,6 +24,10 @@ const selectedCatalog = catalog.filter((item) => (!onlyId || item.id === onlyId)
 // Storefront assets are branded. Merchant assets stay free of retailer overlays for Google Shopping.
 
 const bottomBrandedSources = new Set([
+  '407422851171.webp',
+  '407418246019.webp',
+  '407418186033.webp',
+  '407418234464.webp',
   '407384251656.webp',
   '407381590762.webp',
   '407365004609.webp',
@@ -88,6 +92,7 @@ const bottomBrandedSources = new Set([
 ]);
 const topBrandedSources = new Set(['8167a13655984166.webp']);
 const reviewedBottom = {
+  '407422851171.webp': 0.90,
   '407365004609.webp': 0.81,
   '407202995940.webp': 0.91,
   '3dd9f435b93f0c64.webp': 0.90,
@@ -156,7 +161,7 @@ async function buildMerchantImage(source, destination) {
   let cleanedSource = source;
   if (bottomBrandedSources.has(fileName) || jerseyPhotoFileNames.has(fileName)) {
     const maskWidth = Math.round(width * 0.38);
-    const maskHeight = Math.round(height * (fileName === '407253023756.webp' ? 0.10 : 0.14));
+    const maskHeight = Math.round(height * (fileName === '407422851171.webp' || fileName === '407253023756.webp' ? 0.10 : 0.14));
     const mask = await sharp({ create: { width: maskWidth, height: maskHeight, channels: 4, background: white } })
       .png()
       .toBuffer();

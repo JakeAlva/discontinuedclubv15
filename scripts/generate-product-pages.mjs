@@ -94,8 +94,8 @@ function pageMarkup(item, images) {
           <div class="product-savings">Save ${formatMoney(savings)} on the item price when buying direct</div>`
     : `<div class="current-price-panel"><span><small>Available on eBay</small><strong>${escapeHtml(item.price)}</strong></span></div>`;
   const actions = directCheckoutEnabled
-    ? `<button class="btn btn-acid purchase-button" type="button" data-add-to-cart="${item.id}" data-add-quantity-source="${item.id}" disabled><span data-add-label>Checking stock</span><span class="purchase-arrow" aria-hidden="true">&rarr;</span></button>${item.websiteOnly ? '' : `<a class="btn btn-light" href="https://www.ebay.com/itm/${item.id}" target="_blank" rel="noopener">Buy on eBay</a>`}`
-    : `<a class="btn btn-dark" href="https://www.ebay.com/itm/${item.id}" target="_blank" rel="noopener">Buy on eBay</a><a class="btn btn-light" href="out-now.html">Keep shopping</a>`;
+    ? `<button class="btn btn-acid purchase-button" type="button" data-add-to-cart="${item.id}" data-add-quantity-source="${item.id}" disabled><span data-add-label>Checking stock</span><span class="purchase-arrow" aria-hidden="true">&rarr;</span></button>${item.websiteOnly ? '' : `<a class="btn btn-light" href="https://www.ebay.com/itm/${item.ebayItemId || item.id}" target="_blank" rel="noopener">Buy on eBay</a>`}`
+    : `<a class="btn btn-dark" href="https://www.ebay.com/itm/${item.ebayItemId || item.id}" target="_blank" rel="noopener">Buy on eBay</a><a class="btn btn-light" href="out-now.html">Keep shopping</a>`;
   const quantityControl = !directCheckoutEnabled
     ? '<div class="product-quantity-single"><span>Quantity</span><small>Choose quantity on eBay</small></div>'
     : quantity > 1
@@ -145,7 +145,7 @@ function pageMarkup(item, images) {
   if (item.size) schema.size = { '@type': 'SizeSpecification', name: item.size, sizeSystem: `https://schema.org/WearableSizeSystem${item.sizeSystem}` };
 
   if (!directCheckoutEnabled) {
-    schema.offers.url = `https://www.ebay.com/itm/${item.id}`;
+    schema.offers.url = `https://www.ebay.com/itm/${item.ebayItemId || item.id}`;
     delete schema.offers.shippingDetails;
     delete schema.offers.hasMerchantReturnPolicy;
   }

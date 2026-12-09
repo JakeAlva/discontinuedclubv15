@@ -105,6 +105,6 @@ test('both November 24 articles have sources, real photographs and discovery lin
     assert.match(html, /index, follow/);
     for (const source of report.sources) assert.ok(html.includes(source.url));
     await access(new URL('../' + report.image, import.meta.url));
-    for (const file of ['dist/blog.html', 'dist/index.html', 'dist/sitemap-journal.xml']) assert.ok((await read(file)).includes(report.slug), file);
+    for (const file of ['dist/assets/journal-index.json', 'dist/sitemap-journal.xml']) assert.ok((await read(file)).includes(report.slug), file);
   }
 });

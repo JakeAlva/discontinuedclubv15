@@ -16,6 +16,11 @@ test('five November 16 additions have discounted direct checkout and actual list
   const feed = await read('dist/google-merchant-feed.xml');
   for (const [id, cents, stock] of update.additions) {
     const item = findCatalogItem(id);
+    if (!item) {
+      assert.equal(soldItems.find((row) => row.id === id)?.soldOut, true);
+      assert.ok(!feed.includes(`dc-${id}`));
+      continue;
+    }
     assert.notEqual(item.directCheckoutEnabled, false);
     assert.equal(maxQuantity(item), stock);
     assert.equal(directPriceCents(item), Math.round(cents * 0.965));
@@ -36,17 +41,14 @@ test('five November 16 additions have discounted direct checkout and actual list
   assert.deepEqual(catalog.filter((item) => item.directCheckoutEnabled === false).map((item) => item.id), update.ebayOnlyIds);
 });
 
-test('Roblox website orders are mailed physical coin pairs, not instant code delivery', async () => {
-  const item = findCatalogItem('407365194694');
+test('sold Roblox physical coin pairs remain discoverable without checkout', async () => {
+  assert.equal(findCatalogItem('407365194694'), undefined);
+  const item = soldItems.find((row) => row.id === '407365194694');
   assert.match(item.name, /Physical Coin Pair/);
-  assert.match(item.purchaseNote, /two physical coins per quantity/i);
-  assert.match(item.purchaseNote, /Codes are not emailed or delivered instantly/);
-  assert.match(item.purchaseNote, /code-only delivery.*eBay/i);
-  assert.equal(directPriceCents(item), 96);
-  assert.ok(shippingQuote(96, [{ item, quantity: 1 }]).amountCents > 0);
-  const html = await read('dist/products/roblox-100-robux-physical-coin-pair-407365194694.html');
-  assert.match(html, /Website orders ship as two physical coins/);
-  assert.match(html, /https:\/\/www.ebay.com\/itm\/407365194694/);
+  assert.equal(item.soldOut, true);
+  const html = await read('dist/sold/roblox-100-robux-physical-coin-pair-407365194694.html');
+  assert.match(html, /OutOfStock/);
+  assert.doesNotMatch(html, /data-add-to-cart/);
 });
 
 test('sold Baja twelve-packs stay archived and reject stale checkout carts', async () => {

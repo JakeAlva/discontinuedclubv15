@@ -1,5 +1,5 @@
 import Stripe from 'stripe';
-import { findCatalogItem } from '../../lib/store-catalog.mjs';
+import { findPreorderSettlementItem } from '../../lib/preorder-history.mjs';
 import { preorderInventory } from '../../lib/preorder-runtime.mjs';
 import { isAllowedCheckoutOrigin } from './create-checkout.mjs';
 
@@ -18,7 +18,7 @@ export default async (request, context) => {
     if (raw.length > 1000) throw new Error();
     payload = JSON.parse(raw);
   } catch { return json({ error: 'Invalid preorder reference.' }, 400); }
-  const item = findCatalogItem(payload?.item);
+  const item = findPreorderSettlementItem(payload?.item);
   if (!item?.preorder || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/.test(payload?.reservation || '')) {
     return json({ error: 'Invalid preorder reference.' }, 400);
   }

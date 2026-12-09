@@ -24,6 +24,11 @@ test('current catalog matches the latest verified eBay listing and unit totals',
 test('relisted drinks have discounted checkout mappings and published assets', async () => {
   for (const [id, cents, weight] of [['407347352383', 2798, 80], [currentListingId('407345586271'), 2122, 16]]) {
     const item = findCatalogItem(id);
+    if (!item) {
+      assert.equal(soldItems.find((row) => row.id === id)?.soldOut, true);
+      assert.ok(!(await read('dist/google-merchant-feed.xml')).includes(`dc-${id}`));
+      continue;
+    }
     assert.equal(directPriceCents(item), cents);
     assert.equal(item.shippingWeightOz, weight);
     assert.equal(priceLookupKey(item), `dc_${id}_direct`);
@@ -67,7 +72,7 @@ test('stale carts and excess can or four-pack quantities fail before Stripe is c
   process.env.STRIPE_SECRET_KEY = 'sk_test_no_network_should_be_used';
   try {
     const rejected = [...novemberUpdate.removedIds, '407297979026'].map((id) => [id, 1]);
-    rejected.push(['407329572793', 5], ['407347352383', 2], [currentListingId('407345586271'), 2], ['407345586271', 1]);
+    rejected.push(['407329572793', 7], ['407347352383', 2], [currentListingId('407345586271'), 2], ['407345586271', 1]);
     for (const [id, quantity] of rejected) {
       const response = await createCheckout(new Request('https://discontinuedclub.com/.netlify/functions/create-checkout', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://discontinuedclub.com' },

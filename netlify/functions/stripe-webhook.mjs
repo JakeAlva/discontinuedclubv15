@@ -4,6 +4,7 @@ import { ebayAccessToken, endEbayListing, reviseEbayQuantity } from '../../lib/e
 import { funnelService } from '../../lib/funnel-runtime.mjs';
 import { findCatalogItem } from '../../lib/store-catalog.mjs';
 import { preorderInventory } from '../../lib/preorder-runtime.mjs';
+import { findPreorderSettlementItem } from '../../lib/preorder-history.mjs';
 
 const ebayConfigured = () => ['EBAY_CLIENT_ID', 'EBAY_CLIENT_SECRET', 'EBAY_REFRESH_TOKEN']
   .every((name) => Boolean(process.env[name]));
@@ -107,7 +108,7 @@ export default async (request, context) => {
     const session = event.data.object;
     if (session.metadata?.source === 'discontinuedclub.com' && session.payment_status !== 'unpaid') {
       try {
-        const preorderItem = findCatalogItem(session.metadata.dc_preorder_item);
+        const preorderItem = findPreorderSettlementItem(session.metadata.dc_preorder_item);
         if (session.metadata.dc_preorder_item && !preorderItem?.preorder) throw new Error('Unknown preorder item');
         if (preorderItem) await preorderInventory(context).settle(preorderItem, session);
         const { lineItems, results } = preorderItem
@@ -138,7 +139,7 @@ export default async (request, context) => {
 
   if (event.type === 'checkout.session.expired') {
     const session = event.data.object;
-    const item = findCatalogItem(session.metadata?.dc_preorder_item);
+    const item = findPreorderSettlementItem(session.metadata?.dc_preorder_item);
     if (session.metadata?.source === 'discontinuedclub.com' && item?.preorder) {
       try { await preorderInventory(context).settle(item, session); }
       catch { return new Response('Preorder inventory retry required', { status: 500 }); }

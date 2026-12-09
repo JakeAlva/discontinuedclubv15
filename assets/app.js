@@ -272,7 +272,7 @@
 
   function productCard(item) {
     const directCheckoutEnabled = storeConfig.directCheckoutEnabled === true && item.directCheckoutEnabled !== false;
-    const href = 'https://www.ebay.com/itm/' + item.id;
+    const href = 'https://www.ebay.com/itm/' + (item.ebayItemId || item.id);
     const detailHref = productSlug(item);
     const directCents = getDirectPriceCents(item);
     const ebayCents = parsePriceCents(item.price);

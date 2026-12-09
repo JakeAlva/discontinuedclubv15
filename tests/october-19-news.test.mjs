@@ -26,7 +26,7 @@ test('October 19 news is dated, indexed, searchable and illustrated with intact 
     const canonical = `https://discontinuedclub.com/${href}`;
     assert.ok(library.includes(`href="${href}"`));
     assert.equal(sitemap.filter((entry) => entry.loc === canonical).length, 1);
-    assert.equal(sitemap.find((entry) => entry.loc === canonical).lastmod, '2026-10-19');
+    assert.equal(sitemap.find((entry) => entry.loc === canonical).lastmod, report.modifiedDate || '2026-10-19');
     const html = await read(href);
     assert.match(html, /Published October 19, 2026/);
     assert.match(html, /index, follow, max-image-preview:large/);
@@ -35,7 +35,7 @@ test('October 19 news is dated, indexed, searchable and illustrated with intact 
     assert.equal(article.headline, report.title);
     assert.doesNotMatch(article.headline, /&amp;/);
     assert.equal(article.datePublished, '2026-10-19');
-    assert.equal(article.dateModified, '2026-10-19');
+    assert.equal(article.dateModified, report.modifiedDate || '2026-10-19');
     assert.equal(article.mainEntityOfPage, canonical);
     for (const source of report.sources) assert.ok(html.includes(source.url));
     for (const slug of report.relatedSlugs) assert.ok(reports.some((item) => item.slug === slug), slug);
@@ -59,5 +59,5 @@ test('news keeps current launches, future timing and limited returns distinct', 
   assert.match(arctic.disclosure, /sells the featured can/);
   const html = await read(`journal/${arctic.slug}.html`);
   assert.ok(html.includes(`href="${arctic.shop.href}"`));
-  assert.match(html, /article-shop-callout/);
+  assert.match(html, /Our single-can listing is now sold out/);
 });

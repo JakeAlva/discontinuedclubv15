@@ -16,7 +16,7 @@ const audit = JSON.parse(await read('data/ebay-inventory-update-2026-10-26.json'
 const sales = JSON.parse(await read('data/store-sales-update-2026-10-26.json'));
 const latestSales = JSON.parse(await read('data/store-sales-update-2026-10-27.json'));
 const soldIds = new Set([...sales.soldOut, ...latestSales.soldOut].map((item) => item.id));
-const remaining = audit.activeSnapshot.filter(([id]) => !soldIds.has(id) && !novemberUpdate.removedIds.includes(id) && !november16Update.removedIds.includes(id));
+const remaining = audit.activeSnapshot.filter(([id]) => currentSnapshot.some(([currentId]) => currentId === currentListingId(id)));
 const october28 = JSON.parse(await read('data/ebay-inventory-update-2026-10-28.json'));
 const november2 = JSON.parse(await read('data/ebay-inventory-update-2026-11-02.json'));
 const currentQuantities = new Map(currentSnapshot.map(([id, , quantity]) => [id, quantity]));
@@ -24,7 +24,7 @@ const currentQuantities = new Map(currentSnapshot.map(([id, , quantity]) => [id,
 test('website listings match the 75-listing October 26 snapshot less confirmed sales', () => {
   assert.equal(audit.activeSnapshot.length, 75);
   assert.equal(new Set(audit.activeSnapshot.map(([id]) => id)).size, 75);
-  assert.deepEqual(catalog.filter((item) => !item.websiteOnly).map((item) => item.id).sort(), [...remaining.map(([id]) => currentListingId(id)), ...october28.additions.map((item) => item.id), ...november2.additions.map((item) => item.id), ...novemberUpdate.additions.map(([id]) => id), ...november16Update.additions.map(([id]) => id), ...november20Update.additions.map(([id]) => id), ...november24Update.additions.map(([id]) => id)].sort());
+  assert.deepEqual(catalog.filter((item) => !item.websiteOnly).map((item) => item.id).sort(), currentSnapshot.map(([id]) => id).sort());
   for (const [previousId, price, quantity] of remaining) {
     const id = currentListingId(previousId);
     const item = catalog.find((row) => row.id === id);
@@ -66,7 +66,7 @@ test('checkout rejects quantities beyond the newly verified limits before contac
         body: JSON.stringify({ items: [{ id, quantity }] })
       }));
       assert.equal(response.status, 400);
-      assert.match((await response.json()).error, /available quantity changed/);
+      assert.match((await response.json()).error, /available quantity changed|no longer available/);
     }
   } finally {
     keys.forEach((key, i) => { if (previous[i] === undefined) delete process.env[key]; else process.env[key] = previous[i]; });

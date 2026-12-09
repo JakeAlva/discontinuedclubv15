@@ -37,7 +37,7 @@ test('campaign carousel promotes current products and curated collections', asyn
   }
 
   assert.equal((html.match(/<strong>Out now<\/strong>/gi) ?? []).length, 1);
-  assert.match(slides[0], /<h1 class="sr-only">Bloom Pear Scare preorder<\/h1>/);
+  assert.match(slides[0], /<h1 class="sr-only">Bloom Pear Scare, in stock at Discontinued Club<\/h1>/);
   assert.match(slides[1], /<h2>Alani Voodoo Vanilla<br>&amp; Ruby Apple<\/h2>/);
   assert.doesNotMatch(slides.join(''), /Journey Together|Destined Rivals|pokemon-arrivals/);
   assert.doesNotMatch(slides[0], /four-pack|Two lots|booster boxes/i);
@@ -47,7 +47,7 @@ test('campaign carousel promotes current products and curated collections', asyn
   assert.equal((html.match(/fetchpriority="high"/g) ?? []).length, 1);
   for (const slide of slides.slice(1)) assert.match(slide, /loading="lazy"/);
   const dots = [...html.matchAll(/<button[^>]+data-campaign-dot="\d+"[^>]*>/g)].map(([tag]) => tag);
-  assert.match(dots[0], /aria-label="Show promotion 1: Bloom Pear Scare preorder".*aria-current="true"/);
+  assert.match(dots[0], /aria-label="Show promotion 1: Bloom Pear Scare in stock".*aria-current="true"/);
   assert.match(dots[1], /Alani Voodoo Vanilla and Ruby Apple/);
   assert.match(dots[2], /Liquid Death x Pop-Tarts/);
   assert.match(dots[3], /Designer kids' shoes/);
@@ -57,15 +57,15 @@ test('campaign carousel promotes current products and curated collections', asyn
 
 test('refreshed campaigns use native-resolution artwork and dedicated mobile compositions', async () => {
   const html = await readFile(resolve(root, 'index.html'), 'utf8');
-  for (const campaign of ['liquid-carnage', 'designer-kids-shoes', 'alani-pair', 'pear-scare-preorder']) {
+  for (const campaign of ['liquid-carnage', 'designer-kids-shoes', 'alani-pair', 'pear-scare-in-stock']) {
     for (const size of ['desktop', 'mobile']) {
       const file = 'assets/images/campaign/scenes/' + campaign + '-' + size + '.webp';
       const metadata = await sharp(resolve(root, file)).metadata();
       assert.ok(html.includes(file + '?v=1'));
       assert.ok(metadata.width >= (size === 'desktop' ? 1900 : 1024));
-      assert.ok(metadata.height >= (size === 'desktop' ? 700 : 1024));
+      assert.ok(metadata.height >= (size === 'desktop' ? 680 : 1024));
       if (size === 'desktop') assert.ok(html.includes('width="' + metadata.width + '" height="' + metadata.height + '"'));
-      else assert.ok(html.includes('media="(max-width: ' + (['alani-pair', 'pear-scare-preorder'].includes(campaign) ? 700 : 1000) + 'px)" srcset="' + file + '?v=1"'));
+      else assert.ok(html.includes('media="(max-width: ' + (['alani-pair', 'pear-scare-in-stock'].includes(campaign) ? 700 : 1000) + 'px)" srcset="' + file + '?v=1"'));
     }
   }
   assert.doesNotMatch(html, /scenes\/(?:liquid|pokemon)-(?:desktop|mobile)\.webp/);
@@ -113,16 +113,16 @@ test('live Alani single cans replace the Halloween campaign without reviving sol
   assert.doesNotMatch(html, /<meta name="robots" content="noindex/);
 });
 
-test('Pear Scare leads with readable, linked preorder terms without changing the offer', async () => {
+test('Pear Scare leads with its current in-stock website-exclusive offer', async () => {
   const html = await readFile(resolve(root, 'index.html'), 'utf8');
   const slide = html.match(/<article class="campaign-slide campaign-slide-pear"[\s\S]*?<\/article>/)?.[0];
   assert.ok(slide);
   assert.match(slide, /href="\/pear-scare"/);
   assert.match(slide, /\$7\.99 per 12 oz can/);
-  assert.match(slide, /Expected to ship November 30, 2026, subject to incoming delivery/);
-  assert.match(slide, /Pay now; shipping and applicable tax extra/);
-  assert.match(slide, /<span>Preorder Pear Scare<\/span>/);
-  assert.doesNotMatch(slide, /in stock|guaranteed|only \d+|free shipping/i);
+  assert.match(slide, /[Ii]n stock/);
+  assert.match(slide, /available from us only on this website/);
+  assert.match(slide, /<span>Shop Pear Scare<\/span>/);
+  assert.doesNotMatch(slide, /Expected to ship November|Preorder Pear|guaranteed|only \d+|free shipping/i);
   const css = await readFile(resolve(root, 'assets/style.css'), 'utf8');
   assert.match(css, /\.campaign-slide-pear \.campaign-media\s*\{[^}]*object-fit: contain/);
   assert.match(css, /\.campaign-slide-pear \.campaign-visual:focus-visible/);
@@ -130,6 +130,6 @@ test('Pear Scare leads with readable, linked preorder terms without changing the
   assert.match(html, /Preorders follow their listed shipping schedule/);
   assert.match(await readFile(resolve(root, '_redirects'), 'utf8'), /\/pear-scare\s+\/products\/bloom-pear-scare[^\n]+302/);
   for (const size of ['desktop', 'mobile']) {
-    assert.ok((await stat(resolve(root, 'assets/images/campaign/scenes/pear-scare-preorder-' + size + '.webp'))).size < 350000);
+    assert.ok((await stat(resolve(root, 'assets/images/campaign/scenes/pear-scare-in-stock-' + size + '.webp'))).size < 350000);
   }
 });

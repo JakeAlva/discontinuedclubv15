@@ -5,7 +5,7 @@ const iced = 'https://www.redbull.com/us-en/red-bull-winter-edition-iced-vanilla
 export const redBullArcticBerryReturnReport = {
   slug: 'is-red-bull-arctic-berry-back-2026-advent-calendar',
   brand: 'Red Bull', brands: ['Red Bull'], product: 'Red Bull Arctic Berry', theme: 'blue',
-  format: 'news-brief', checkedDate: '2026-10-19', editionDate: '2026-10-19', readTime: 3,
+  format: 'news-brief', checkedDate: '2026-10-19', editionDate: '2026-10-19', modifiedDate: '2026-12-09', readTime: 3,
   statusKey: 'launch', statusLabel: 'Limited calendar return', lane: 'Returning drink news',
   title: 'Is Red Bull Arctic Berry back? Yes, with a catch.',
   seoTitle: 'Is Red Bull Arctic Berry Back in 2026? U.S. Return Explained',
@@ -18,16 +18,17 @@ export const redBullArcticBerryReturnReport = {
   evidenceNote: 'This October 19 explainer covers a September announcement; it is not presented as news announced today.',
   image: 'assets/images/listings/merchant/407297979026.webp', imageWidth: 1200, imageHeight: 1200,
   imageAlt: 'Red Bull Festive Edition Arctic Berry 8.4-fluid-ounce can with a pale blue label',
-  caption: 'Single-can image from our current listing, not the complete Advent Calendar.', imageCredit: 'Discontinued Club listing',
+  caption: 'Single-can image from our sold-out listing, not the complete Advent Calendar.', imageCredit: 'Discontinued Club listing',
   cardCopy: 'The official return, the calendar restriction and why single cans can still appear for sale.',
   relatedSlugs: ['is-red-bull-fuji-apple-ginger-discontinued', 'is-red-bull-blue-edition-blueberry-discontinued', 'is-red-bull-green-edition-curuba-elderflower-discontinued'],
   shop: {
-    href: 'products/red-bull-festive-edition-arctic-berry-8-4-oz-single-can-407373107823.html',
+    href: 'sold/red-bull-festive-edition-arctic-berry-8-4-oz-single-can-407373107823.html',
     heading: 'Our separate single-can listing',
     copy: 'We sell this flavor and have a commercial interest to disclose. Check the listing for current price, quantity and condition; it is not the full calendar.',
     cta: 'View the single-can listing'
   },
   sections: [
+    { id: 'store-update', heading: 'Our single-can listing is now sold out', paragraphs: ['December 9 store update: our latest Arctic Berry listing has sold out. The <a href="sold/red-bull-festive-edition-arctic-berry-8-4-oz-single-can-407373107823.html">out-of-stock product page</a> keeps its details available and accepts restock requests. This changes our store availability, not the manufacturer release history below.'] },
     { id: 'official-return', heading: 'What returned, and when?', toc: 'The official comeback', paragraphs: [
       `Red Bull North America's <a href="${calendar}" target="_blank" rel="noopener noreferrer">September 28 announcement</a> introduced a U.S. Advent Calendar containing 24 assorted 8.4-fluid-ounce cans. Arctic Berry, originally the 2020 Winter Edition, is included as the Festive Edition. The brand describes its flavor as raspberry and says the calendar is available while supplies last.`,
       'The distinction matters if you remember the older can: a flavor can return under a different edition name and in a restricted package. For collecting purposes, the new front label should be recorded separately rather than called an untouched example of the old release.'

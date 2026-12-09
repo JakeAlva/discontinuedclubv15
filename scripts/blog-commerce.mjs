@@ -6,13 +6,16 @@ export const articleProducts = {
   '/journal/nike-vapor-jet-8-duke-penn-state-gloves-guide.html': { heading: 'Compare the two pairs', note: 'Each listing is one pair in size 2XL, sold separately.', ids: ['407384251656', '407381590762'] },
   '/discontinued-monster-energy-flavors.html': { heading: 'Monster flavors from our shelves', ids: ['407205333909', '407205596661', '407205565491'] },
   '/journal/ghost-aw-root-beer-energy-drink-permanent-2027.html': { heading: 'More creamy flavor finds', note: 'These are different products, not Ghost A&W Root Beer.', ids: ['406705689212', '407329572793', '407205596661'] },
-  '/discontinued-energy-drink-flavors-2026.html': { heading: 'Hard-to-find energy drinks', ids: ['407205333909', '407329572793', '407373107823'] },
+  '/discontinued-energy-drink-flavors-2026.html': { heading: 'Hard-to-find energy drinks', ids: ['407205333909', '407329572793', '407207373104'] },
   '/journal/java-monster-dubai-chocolate-release-2026.html': { heading: 'Other Monster flavors in the store', note: 'These are not Java Monster Dubai Chocolate or coffee drinks.', ids: ['407205596661', '407205333909', '407205665076'] },
   '/journal/is-coca-cola-cherry-float-discontinued.html': { heading: 'More cola flavors to explore', note: 'Different flavors, each with its own listing and condition details.', ids: ['407365323849', '406728820274', '406705689212'] },
-  '/journal/is-celsius-raspberry-acai-green-tea-discontinued.html': { heading: 'Other fruit-flavored energy drinks', note: 'These alternatives are not Celsius or green tea.', ids: ['407332173468', '407205665076', '407203191955'] },
+  '/journal/is-celsius-raspberry-acai-green-tea-discontinued.html': { heading: 'Other fruit-flavored energy drinks', note: 'These alternatives are not Celsius or green tea.', ids: ['407332173468', '407205665076', 'bloom-pear-scare'] },
   '/journal/starry-cranberry-blizz-zero-sugar-return-2026.html': { heading: 'Cranberry Blizz from our shelves', ids: ['406795510403'] },
   '/journal/is-alani-lime-slush-coming-back-return-rumor.html': { heading: 'Alani Nu from our shelves', ids: ['407347352383', '407329572793', '407332173468'] },
-  '/discontinued-red-bull-flavors.html': { heading: 'Red Bull Editions from our shelves', ids: ['407373107823', '407207373104', '407203191955'] }
+  '/discontinued-red-bull-flavors.html': { heading: 'Red Bull Editions from our shelves', ids: ['407207373104', '407203121847'] },
+  '/journal/bloom-pear-scare-in-stock-website-exclusive.html': { heading: 'Pear Scare from our shelves', ids: ['bloom-pear-scare'] },
+  '/journal/seasonal-energy-drink-gift-guide-single-cans.html': { heading: 'Choose a single can', ids: ['407343435479', 'bloom-pear-scare', '407332173468'] },
+  '/journal/fanatics-columbus-stadium-series-montour-matthews-jerseys-guide.html': { heading: 'Current hockey jerseys', ids: ['407418186033', '407418246019'] }
 };
 const escape = (text) => String(text).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 export function injectArticleProducts(html, path, catalog) {

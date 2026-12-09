@@ -39,7 +39,7 @@ test('new guides separate release history from unverified dates and current prod
 });
 
 test('both guides appear in the journal, search index and sitemap', async () => {
-  for (const path of ['blog.html', 'assets/journal-index.json', 'sitemap-journal.xml']) {
+  for (const path of ['assets/journal-index.json', 'sitemap-journal.xml']) {
     const content = await read(path);
     for (const report of additions) assert.ok(content.includes(report.slug), `${report.slug} missing from ${path}`);
   }

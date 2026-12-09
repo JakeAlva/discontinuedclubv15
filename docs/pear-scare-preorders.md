@@ -1,5 +1,9 @@
 # Pear Scare preorder batch
 
+## Converted to in-stock December 9, 2026
+
+Jacob confirmed 10 uncommitted cans on hand. The regular listing remains $7.99 and website-only. Its stock now uses the ordinary Stripe ledger, initialized once to 10; the original 12-slot preorder ledger is retained unchanged. `lib/preorder-history.mjs` resolves the closed batch for late webhook settlement and cancellation callbacks, so historical preorder payments cannot decrement current regular stock. No new checkout uses the closed batch. Manufacturer photography does not establish a printed best-by date; ask for a current label photograph when needed.
+
 Approved November 19, 2026: 12 individual 12 fl oz cans, $7.99 each, payment at checkout, expected shipment November 30 subject to incoming delivery. No eBay listing or additional direct discount.
 
 ## Stock authority

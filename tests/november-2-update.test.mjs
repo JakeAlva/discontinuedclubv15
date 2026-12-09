@@ -36,7 +36,7 @@ test('new Alani pages support direct checkout and retain accurate single-can and
     const href = `products/${slug(item)}`;
     const html = await read(`dist/${href}`);
     assert.match(html, /"price":"12.54"/);
-    assert.ok(html.includes(`https://www.ebay.com/itm/${item.id}`));
+    assert.ok(html.includes(`https://www.ebay.com/itm/${item.ebayItemId || item.id}`));
     assert.ok(html.includes(`data-add-to-cart="${item.id}"`));
     assert.match(html, /data-product-quantity/);
     for (const file of ['index.html', 'out-now.html', 'sitemap-products.xml']) assert.ok((await read(`dist/${file}`)).includes(href));

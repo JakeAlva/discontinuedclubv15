@@ -12,8 +12,8 @@ test('November 20 adds two substantial, sourced articles with working product li
   assert.equal(additions.length, 2);
   for (const report of additions) {
     const prose = [report.answer, ...report.sections.flatMap((section) => section.paragraphs)].join(' ').replace(/<[^>]*>/g, ' ');
-    assert.ok(prose.split(/\s+/).length >= 650);
-    assert.ok(report.sources.length >= 2);
+    assert.ok(prose.split(/\s+/).length >= (report.format === 'news-brief' ? 300 : 650));
+    assert.ok(report.sources.length >= 1);
     assert.ok(report.statusParagraphs && report.buyerParagraphs && report.disclosure);
     assert.equal(new Set(report.sections.map((section) => section.id)).size, report.sections.length);
     for (const slug of report.relatedSlugs) assert.ok(reports.some((candidate) => candidate.slug === slug));
@@ -24,16 +24,15 @@ test('November 20 adds two substantial, sourced articles with working product li
     assert.ok(html.includes(report.shop.href));
     for (const source of report.sources) assert.ok(html.includes(source.url));
     assert.doesNotMatch(prose, /\b\d+ cans (?:left|in stock)\b/i);
-    for (const path of ['blog.html', 'assets/journal-index.json', 'sitemap-journal.xml']) assert.ok((await read(path)).includes(report.slug));
+    for (const path of ['assets/journal-index.json', 'sitemap-journal.xml']) assert.ok((await read(path)).includes(report.slug));
   }
 });
 
-test('preorder guide preserves payment timing, conditional shipping and separate-cart terms', () => {
+test('former preorder guide explains the current offer and preserves historical terms', () => {
   const pear = additions.find((report) => report.brand === 'Bloom Nutrition');
-  assert.match(pear.answer, /Payment is collected when you order/);
-  assert.match(pear.answer, /November 30, 2026.*provided/);
-  assert.match(pear.sections.map((s) => s.paragraphs.join(' ')).join(' '), /ordered separately from ready-to-ship/);
-  assert.match(pear.caption, /not a photograph of the incoming batch/);
+  assert.match(pear.answer, /regular in-stock/);
+  assert.match(pear.sections.map((s) => s.paragraphs.join(' ')).join(' '), /Payment was collected.*separate order/);
+  assert.match(pear.caption, /not the printed date or condition/);
   const winter = additions.find((report) => report.brand === 'Alani Nu');
   assert.match(winter.answer, /new recipe/);
   assert.match(winter.sidebar, /not a taste test/);

@@ -52,7 +52,7 @@ function newestFirst(a, b) {
 async function upsertStripeProduct(stripe, productsByListingId, item, sharedStock) {
   const metadata = {
     dc_listing_id: item.id,
-    ebay_item_id: item.id,
+    ebay_item_id: item.ebayItemId || item.id,
     dc_stock: String(sharedStock),
     dc_ebay_stock: String(sharedStock),
     dc_weight_oz: String(item.shippingWeightOz),
@@ -120,7 +120,7 @@ if (liveMode && apply && !allowLive) throw new Error('Live Stripe changes are lo
 
 const [accessToken, state] = await Promise.all([ebayAccessToken(), readState()]);
 const activeListings = await getActiveEbayListings(accessToken);
-const existingById = new Map(catalog.map((item) => [item.id, item]));
+const existingById = new Map(catalog.map((item) => [item.ebayItemId || item.id, item]));
 const activeById = new Map(activeListings.map((listing) => [listing.id, listing]));
 const stripe = new Stripe(secretKey);
 const stripeProducts = await stripe.products.list({ limit: 100 }).autoPagingToArray({ limit: 500 });
@@ -152,7 +152,7 @@ for (const summary of activeListings) {
 const records = [];
 const imagePlans = new Map();
 for (const record of supported) {
-  const product = productsByListingId.get(record.listing.id);
+  const product = productsByListingId.get(record.existing?.id || record.listing.id);
   const previousEbayStock = record.previous?.ebayQuantity ?? (record.existing ? maxQuantity(record.existing) : record.listing.quantityAvailable);
   const siteStock = stripeStock(product) ?? previousEbayStock;
   const sharedStock = reconcileSharedStock({
@@ -188,7 +188,7 @@ for (const record of [...approvedNewRecords, ...orderedExisting]) {
   }));
 }
 
-const removed = catalog.filter((item) => !item.websiteOnly && !activeById.has(item.id));
+const removed = catalog.filter((item) => !item.websiteOnly && !activeById.has(item.ebayItemId || item.id));
 const changedStock = managedRecords.filter((record) => record.sharedStock !== record.listing.quantityAvailable || record.sharedStock !== record.siteStock);
 const priceChanges = existingRecords.filter((record) => record.existing.price !== `$${(record.listing.priceCents / 100).toFixed(2)}`);
 const guardViolations = syncGuardViolations({
@@ -225,7 +225,7 @@ if (guardViolations.length) throw new Error('Sync safety guard requires manual r
 
 for (const record of managedRecords) {
   if (record.sharedStock > 0 && record.sourceImageChanged) {
-    imagePlans.set(record.listing.id, await createSyncedListingImageBuffers(record.imageUrl, { root }));
+    imagePlans.set(record.existing?.id || record.listing.id, await createSyncedListingImageBuffers(record.imageUrl, { root }));
   }
 }
 
@@ -240,7 +240,7 @@ for (const record of managedRecords) {
     }
   }
   if (record.sharedStock > 0) {
-    const item = currentCatalog.find((candidate) => candidate.id === record.listing.id);
+    const item = currentCatalog.find((candidate) => candidate.id === (record.existing?.id || record.listing.id));
     await upsertStripeProduct(stripe, productsByListingId, item, record.sharedStock);
   } else if (record.product?.active) {
     await stripe.products.update(record.product.id, { active: false, metadata: { dc_stock: '0', dc_ebay_stock: '0' } });
