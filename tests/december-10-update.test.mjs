@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
-import { catalog, categories, directPriceCents, maxQuantity } from '../lib/store-catalog.mjs';
+import { catalog, categories, directPriceCents, maxQuantity, priceLookupKey } from '../lib/store-catalog.mjs';
 import { bloomPopEnergyGuide, liquidDeathTeaEnergyGuide } from '../scripts/december-10-drink-guides.mjs';
 import { december10Update } from './helpers/current-inventory.mjs';
 
@@ -32,13 +32,20 @@ test('both Bergeron jerseys retain the direct discount and uniform original-phot
     assert.equal(directPriceCents(jersey), price);
     assert.equal(jersey.shippingWeightOz, weight);
     assert.equal(jersey.brand, 'Fanatics');
-    assert.equal(jersey.directCheckoutEnabled, false);
+    assert.notEqual(jersey.directCheckoutEnabled, false);
+    assert.equal(priceLookupKey(jersey), `dc_${id}_direct`);
+    const synced = december10Update.stripeCatalogUpdates.find((entry) => entry.listingId === id);
+    assert.equal(synced.directPriceCents, price);
+    assert.equal(synced.quantity, 1);
+    assert.doesNotMatch(jersey.purchaseNote, /Currently available through our matching eBay listing/);
     for (const folder of ['', 'merchant/', 'branded/']) {
       await access(new URL(`dist/assets/images/listings/${folder}${id}.webp`, root));
     }
   }
   assert.deepEqual(catalog.filter((entry) => entry.directCheckoutEnabled === false).map((entry) => entry.id).sort(),
-    ['407321244836', ...december10Update.newListingsTemporarilyEbayOnly].sort());
+    ['407321244836']);
+  assert.deepEqual(december10Update.pendingStripeApproval, []);
+  assert.deepEqual(december10Update.newListingsTemporarilyEbayOnly, []);
 });
 
 test('Carnage is described as caffeinated iced tea without changing its established URL', async () => {

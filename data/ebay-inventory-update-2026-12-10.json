@@ -21,7 +21,14 @@
   "policyRemovedNotSold": ["406738017949"],
   "siteExclusivePreserved": ["bloom-pear-scare", "406738017949"],
   "directDiscountPercent": 3.5,
-  "pendingStripeApproval": ["407423733473", "407423724002", "407293697579", "407039382525"],
-  "newListingsTemporarilyEbayOnly": ["407423733473", "407423724002"],
+  "pendingStripeApproval": [],
+  "newListingsTemporarilyEbayOnly": [],
+  "stripeCatalogSyncedOn": "2026-12-10",
+  "stripeCatalogUpdates": [
+    { "listingId": "407423733473", "productId": "prod_VmlZwO0mzX83Hz", "priceId": "price_1UlC2Z3yNPlfvXfNCNOesOSG", "directPriceCents": 7237, "quantity": 1 },
+    { "listingId": "407423724002", "productId": "prod_VmlaWWZGkXInIb", "priceId": "price_1UlC3N3yNPlfvXfNDhDVz131", "directPriceCents": 7719, "quantity": 1 },
+    { "listingId": "407293697579", "productId": "prod_VRwbbZQDqd8atS", "quantity": 3 },
+    { "listingId": "407039382525", "productId": "prod_VB318TaKIjp2zh", "descriptionCorrectedTo": "Strawberry toaster-pastry-flavored iced tea, limited 6-pack of 12 fl oz cans. Contains caffeine; this is not sparkling water." }
+  ],
   "ebayChangesMade": false
 }
