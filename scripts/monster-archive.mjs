@@ -1,6 +1,23 @@
 import { monsterPhotos } from './monster-photos.mjs';
 
 export const monsterArchiveReviewed = '2026-10-09';
+export const monsterGuideUpdated = '2026-12-10';
+
+export function monsterSummaryMarkup() {
+  return `<section class="guide-summary" id="current-status"><div class="container">
+    <p class="section-kicker">U.S. status check / December 10, 2026</p>
+    <h2>Which Monster flavors are discontinued?</h2>
+    <p class="guide-summary-lede">There is no single list of cans that vanished on one date. This guide separates reported U.S. departures, retired versions and products whose future is still unconfirmed. The full photo timeline remains below.</p>
+    <dl class="guide-status-list">
+      <div><dt>Earlier U.S. departures</dt><dd><a href="#monster-ultra-red">Ultra Red</a>, <a href="#monster-ultra-rosa">Ultra Rosa</a>, <a href="#monster-aussie-style-lemonade">Aussie Style Lemonade</a> and <a href="#monster-rehab-strawberry-lemonade">Rehab Strawberry Lemonade</a> have dated withdrawal reporting. <a href="#monster-ultra-watermelon">Ultra Watermelon</a> and <a href="#monster-reserve-peaches-n-creme">Reserve Peaches N Creme</a> appear in 2026 reset reporting. These are distribution reports, not a claim that every can has disappeared.</dd></div>
+      <div><dt>Reported exits before 2027</dt><dd><a href="journal/is-monster-ultra-fantasy-ruby-red-being-discontinued.html">Ultra Fantasy Ruby Red</a>, <a href="journal/is-monster-rio-punch-being-discontinued.html">Rio Punch</a>, <a href="journal/is-monster-rehab-green-tea-being-discontinued.html">Rehab Green Tea</a>, <a href="journal/is-java-monster-cafe-latte-being-discontinued.html">Java Cafe Latte</a>, Java Irish Creme and Nitro Super Dry remain on watch. A completed nationwide exit is not independently verified.</dd></div>
+      <div><dt>Different version, different answer</dt><dd><a href="journal/is-monster-reserve-orange-dreamsicle-discontinued.html">Reserve Orange Dreamsicle</a> is not the same listing as standard Orange Dreamsicle. <a href="#monster-monster-khaos">Khaos</a> and <a href="#monster-juice-monster-khaotic">Khaotic</a> also need separate histories. A renamed can is not evidence that the entire flavor family ended.</dd></div>
+    </dl>
+    <p class="guide-evidence-note"><strong>What we checked:</strong> Monster's <a href="https://www.monsterenergy.com/en-us/energy-drinks/" target="_blank" rel="noopener noreferrer">U.S. directory</a> still lists the six watch products on December 10. <a href="https://sporked.com/article/heres-all-12-monster-energy-drinks-being-discontinued-by-2027/" target="_blank" rel="noopener noreferrer">September withdrawal reporting</a> is separate evidence. Neither provides an authenticated last-can sale date. The reported total of 12 also includes other Monster Beverage brands, not 12 Monster Energy flavors.</p>
+    <nav class="guide-jump-links" aria-label="Monster guide sections"><a href="#timeline">Explore the photo timeline &darr;</a><a href="#monster-year-2026">2026 changes &darr;</a><a href="discontinued-energy-drink-flavors-2026.html">Compare other brands &rarr;</a></nav>
+    <p class="guide-evidence-note">Current-status summary checked December 10, 2026. Historical timeline research last reviewed October 9, 2026; source dates remain attached to each entry.</p>
+  </div></section>`;
+}
 
 export const monsterArchiveSources = {
   origin: ['2004 company filing: launch history', 'https://investors.monsterbevcorp.com/node/10766/html'],

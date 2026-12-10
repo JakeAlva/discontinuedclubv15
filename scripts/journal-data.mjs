@@ -487,21 +487,21 @@ export const reports = [
   },
   {
     slug: 'is-alani-nu-lime-slush-discontinued',
-    modifiedDate: '2026-10-25',
-    brand: 'Alani Nu', product: 'Alani Nu Lime Slush', theme: 'green', statusKey: 'discontinued', statusLabel: 'Limited run ended; return rumored', lane: 'U.S. limited-release status report', readTime: 5,
+    modifiedDate: '2026-12-10',
+    brand: 'Alani Nu', product: 'Alani Nu Lime Slush', theme: 'green', statusKey: 'current', statusLabel: 'Available from Alani again', lane: 'U.S. flavor status report', readTime: 4,
     title: 'Is Alani Nu Lime Slush discontinued?', seoTitle: 'Is Alani Nu Lime Slush Discontinued? 2026 U.S. Status',
-    description: 'Lime Slush was a limited 2026 U.S. release. Its initial run ended, but a return is now rumored. See the October update and why permanent cancellation is not confirmed.',
-    deck: 'The original limited release has run its course, but that does not establish permanent cancellation. New comeback claims are circulating, with no verified return date in the sources reviewed.',
-    answerHeading: 'The original limited run ended. A return is now rumored.',
-    answer: 'Lime Slush launched as a limited U.S. flavor in early 2026. Its original release window has passed, but we have not verified an exact last-production date or a permanent-cancellation notice. As of October 12, public posts claim a future return; we have not independently confirmed their dates or permanent-lineup claims.',
-    sidebar: 'Original limited run ended; comeback timing remains unconfirmed.', evidenceGrade: 'Documented limited release; unverified return', evidenceNote: 'Launch reporting establishes limited status, not a permanent cancellation or confirmed comeback.',
-    image: 'assets/images/journal/alani-lime-slush.webp', imageAlt: 'One bright green Alani Nu Lime Slush 12 ounce can', caption: 'Original Alani Nu Lime Slush packaging. Store update October 25: our reserved four-pack has sold out. Its archive documents existing stock, not a manufacturer relaunch.',
-    cardCopy: 'The original limited run ended. Our October update separates the new comeback rumors from verified release history.',
+    description: 'Alani Nu now offers Lime Slush again. Our December check separates current brand availability, the original limited run and unverified permanent-status claims.',
+    deck: 'The answer has changed since our October report. The brand now offers Lime Slush again, so the old scarcity story needs a clear update.',
+    answerHeading: 'Lime Slush is available from Alani again, not confirmed gone for good.',
+    answer: 'On December 10, 2026, Alani Nu\'s own Lime Slush page offered a 12-pack with an Add to cart control. That is stronger evidence of current brand availability than an old reseller listing. It does not establish a guaranteed future supply schedule.',
+    sidebar: 'Current brand availability verified December 10. Exact return timing and long-term status are separate questions.', evidenceGrade: 'Official store listing', evidenceNote: 'The brand product page supports availability. Customer reviews are not used as manufacturer promises.',
+    image: 'assets/images/journal/alani-lime-slush.webp', imageAlt: 'One bright green Alani Nu Lime Slush 12 ounce can', caption: 'Lime Slush reference packaging. Match the actual can and pack size in the listing you choose.',
+    cardCopy: 'A December correction: Alani offers Lime Slush again. What that proves, what it does not, and how to compare packs.',
     relatedSlugs: ['is-alani-lime-slush-coming-back-return-rumor', 'alani-voodoo-vanilla-sold-out-discontinued'],
     sections: [
-      { id: 'october-update', heading: 'October update: a comeback is being discussed', toc: 'The return rumor', paragraphs: [
-        '<strong>October 12, 2026:</strong> Public community posts mention a November 2026 return and a permanent 2027 comeback. We have not authenticated either as an official Alani Nu schedule. Read our <a href="journal/is-alani-lime-slush-coming-back-return-rumor.html">Lime Slush return-rumor report</a> for the dated claims and source checks.',
-        'We have revised this guide to avoid equating the end of a limited launch with permanent cancellation. Earlier wording was too definite about ongoing replenishment; the public sources do not establish the exact final production or distribution date.'
+      { id: 'october-update', heading: 'December correction: the return is no longer just a rumor', toc: 'What changed', paragraphs: [
+        'Our October article described comeback claims as unconfirmed. The <a href="https://www.alaninu.com/products/energy-drink-lime-slush" target="_blank" rel="noopener noreferrer">official Lime Slush store page</a> now provides direct purchase information. We have changed the status instead of leaving an old discontinuation headline to imply permanent absence.',
+        'That check does not retrospectively prove the November 1 date circulated in community posts. Our <a href="journal/is-alani-lime-slush-coming-back-return-rumor.html">return-history update</a> keeps the timing question separate from what is available now.'
       ]},
       { id: 'limited-release', heading: 'What the limited-release label establishes', toc: 'Limited-run status', paragraphs: [
         '<a href="https://www.foodbev.com/news/alani-nu-unveils-limited-edition-lime-slush-energy-drink-for-spring" target="_blank" rel="noopener noreferrer">February launch coverage</a> described Lime Slush as a limited edition. That supports treating the original spring launch as a limited run rather than assuming it was promised permanent shelf space.',
@@ -509,27 +509,27 @@ export const reports = [
       ]},
       { id: 'timeline', heading: 'What the 2026 timeline shows', toc: '2026 timeline', paragraphs: [
         'PepsiCo’s official SmartLabel database carried a Lime Slush product record updated in February 2026, and major-retailer reviews continued into the summer. Those sources establish that the flavor was genuinely circulating in the United States during 2026 rather than being an old rumor or mockup.',
-        'Later in the year, fans organized requests for Alani Nu to bring Lime Slush back. A campaign establishes consumer interest, not an exact production cutoff. Likewise, a missing product page alone cannot establish a permanent cancellation.'
+        'Later fan campaigns documented demand, not a production cutoff. The December brand-store check establishes a different fact: consumers are again being offered the product by the brand. Neither observation dates the exact restart of manufacturing.'
       ]},
-      { id: 'remaining-packs', heading: 'Why four-packs can still be available', toc: 'Remaining packs', paragraphs: [
-        '<strong>Store availability update, October 25, 2026:</strong> Our reserved four-pack has sold out. We have no Lime Slush packs available to purchase. The <a href="sold/alani-nu-lime-slush-12-oz-4-pack-407293533835.html">sold-out reserve four-pack archive</a> preserves the listing for reference; no restock date has been announced.',
-        'The previous batch sold out on September 16; its <a href="sold/alani-nu-lime-slush-4-pack-407205693415.html">original listing archive</a> remains online. The reserve released October 15 was existing inventory, not an announcement of new production or a manufacturer relaunch. Neither archive is a preorder.',
-        'Retail and specialty inventory can outlast a limited run. A listing alone does not tell us its production date or prove a manufacturer relaunch. Stores and marketplace sellers can hold inventory for different lengths of time.',
-        'Check the seller’s photos, pack quantity, can condition, and date markings. Lime Slush was sold in several retail configurations, so a single can, a four-pack, and a case should not be treated as interchangeable listings.'
+      { id: 'remaining-packs', heading: 'Compare the pack, not just the headline price', toc: 'Singles, four-packs and cases', paragraphs: [
+        'A four-pack and a twelve-pack are different commitments. Divide the delivered cost by the actual number of cans; then consider whether you want that many. A lower unit price is not automatically the better first purchase.',
+        'For Discontinued Club availability, use the <a href="products/alani-nu-lime-slush-12-oz-4-pack-407347352383.html">current Lime Slush four-pack listing</a>. Its live stock takes precedence over an old blog update. Our <a href="sold/alani-nu-lime-slush-12-oz-4-pack-407293533835.html">October sold-out batch</a> remains a historical record, not the status of every later listing.',
+        'Compare actual photos, can size, date markings and condition. Brand availability does not tell you when a particular reseller\'s cans were produced. An older collectible package and a current retail case may serve different purposes.'
       ]},
-      { id: 'return', heading: 'Could Lime Slush come back?', toc: 'Possible return', paragraphs: [
-        'Yes, but possibility is not confirmation. A dated Alani Nu announcement specifying the U.S. market and a release window would provide stronger evidence than a reposted schedule claim.',
-        'The new rumor report tracks the comeback claims separately from this historical guide. Our October 15 store drop is separate from any manufacturer relaunch.'
+      { id: 'return', heading: 'Does available again mean permanent?', toc: 'Long-term status', paragraphs: [
+        'No. We are not using customer reviews that call a flavor permanent as an official lineup commitment. Current availability, continuous production and permanent status are three different claims.',
+        'The useful answer today is that the old never-coming-back assumption is not supported. A specific long-term promise or exact relaunch date still needs a dated brand statement.'
       ]}
     ],
     faq: [
-      { question: 'Is Alani Nu Lime Slush discontinued?', answer: 'Its original limited 2026 U.S. run ended, but permanent cancellation is not verified. A return is rumored as of October 12, with no independently confirmed date.' },
+      { question: 'Is Alani Nu Lime Slush discontinued?', answer: 'It should not be described as permanently unavailable. Alani offered it again on its official store during our December 10 check. Local and individual-seller stock can differ.' },
       { question: 'Was Lime Slush a permanent flavor?', answer: 'No. The evidence points to a limited release rather than a permanent addition.' },
-      { question: 'Can Lime Slush return?', answer: 'Yes. A limited flavor can return in a later seasonal or promotional window.' },
+      { question: 'Is Lime Slush back permanently?', answer: 'Current brand availability is verified; a permanent supply commitment is not established by the store listing or its customer reviews.' },
       { question: 'Why are four-packs still online?', answer: 'Remaining stock can outlast a limited run. A product listing alone does not establish when the cans were made or whether production has restarted.' }
     ],
-    statusParagraphs: ['This page describes the original limited U.S. release. It does not establish permanent cancellation; the new return claims remain unconfirmed as of October 12, 2026.'],
+    statusParagraphs: ['Current availability describes the December brand-store observation. It is not a guarantee of future stock, identical packaging across batches or an exact production restart date.'],
     sources: [
+      { label: 'Alani Nu: Lime Slush official store', url: 'https://www.alaninu.com/products/energy-drink-lime-slush', note: '12-pack purchase option checked December 10, 2026; customer reviews are not official permanent-status evidence' },
       { label: 'FoodBev: original limited-edition Lime Slush launch', url: 'https://www.foodbev.com/news/alani-nu-unveils-limited-edition-lime-slush-energy-drink-for-spring', note: 'February 26, 2026; original limited-release status' },
       { label: 'Alani Nu community: new comeback claim', url: 'https://www.reddit.com/r/AlaniNu/comments/1wvi7sm/lime_slush_comeback_alert/', note: 'October 2, 2026; unverified return rumor, checked October 12' },
       { label: 'PepsiCo SmartLabel: Alani Nu Lime Slush', url: 'https://smartlabel.pepsico.info/810175041650-0001-en-US/index.html', note: 'official product record updated February 7, 2026' },
@@ -580,24 +580,29 @@ export const reports = [
   },
   {
     slug: 'is-monster-ultra-fantasy-ruby-red-being-discontinued',
-    modifiedDate: '2026-10-09',
+    modifiedDate: '2026-12-10',
     brand: 'Monster Energy', product: 'Monster Ultra Fantasy Ruby Red', theme: 'berry', statusKey: 'rumor', statusLabel: 'Rumored, not confirmed', lane: 'U.S. discontinuation watch', readTime: 9,
     title: 'Is Monster Ultra Fantasy Ruby Red being discontinued?', seoTitle: 'Is Monster Ultra Fantasy Ruby Red Being Discontinued? 2026 Rumor',
-    description: 'October 9 update: Ruby Red is named in reporting about a U.S. exit before 2027. What is sourced, what Monster still lists, and why October 1 is not a verified cutoff.',
-    deck: 'Ruby Red is named in later reporting about a planned U.S. withdrawal. The original October 1 claim remains unverified, and a product page is not a production schedule.',
+    description: 'December 10 check: Monster still lists Ultra Fantasy Ruby Red while a U.S. exit before 2027 is reported. See the evidence, can details and unresolved cutoff.',
+    deck: 'Ruby Red is still on Monster\'s U.S. site, alongside reporting of a future exit. Here is what the two records do and do not establish.',
     answerHeading: 'A U.S. exit is reported, but a completed nationwide withdrawal is not independently verified.',
-    answer: 'As of October 9, 2026, our status remains reported, not manufacturer-confirmed. Sporked’s September 28 report names Ruby Red for withdrawal before 2027. Monster still lists it in the U.S. directory. Neither source establishes a verified last-production, last-shipment or last-sale date.',
-    sidebar: 'Updated October 9. Later reporting strengthens the watch; it does not authenticate the earlier October 1 cutoff.', evidenceGrade: 'Dated reporting / not independently confirmed', evidenceNote: 'Named-publication reporting plus a fresh official catalog check. No authenticated manufacturer cutoff reviewed.',
-    image: 'assets/images/journal/monster-fantasy-ruby-red.webp', imageAlt: 'One Monster Ultra Fantasy Ruby Red 16 ounce can', caption: 'Ultra Fantasy Ruby Red remains a current-looking U.S. product while the October rumor is investigated.', imageCredit: 'Viking Coca-Cola product packshot',
-    cardCopy: 'October update: a reported U.S. exit, an unverified cutoff, and the distinction between remaining cans and future supply.',
+    answer: 'As of December 10, 2026, Monster still lists Ultra Fantasy Ruby Red on its U.S. site. Sporked\'s September 28 report describes a withdrawal before 2027, but we have not independently verified a completed nationwide exit. The earlier October 1 claim remains an unverified date, not an established cutoff.',
+    facts: [['Status', 'Reported future U.S. exit; completed withdrawal unverified'], ['Official sizes', '12 fl oz and 16 fl oz'], ['16 fl oz label', '150 mg caffeine; 10 calories; zero sugar'], ['Not the same flavor', 'Ultra Red is a separate product']],
+    sidebar: 'December 10: still officially listed; an authenticated final-shipment date remains unavailable.', evidenceGrade: 'Dated reporting / not independently confirmed', evidenceNote: 'Official product and directory pages rechecked December 10; secondary reporting remains separate from manufacturer confirmation.',
+    image: 'assets/images/journal/monster-fantasy-ruby-red.webp', imageAlt: 'One Monster Ultra Fantasy Ruby Red 16 ounce can', caption: 'Ultra Fantasy Ruby Red reference can. It is distinct from the older Ultra Red flavor.', imageCredit: 'Viking Coca-Cola product packshot',
+    cardCopy: 'December evidence check: the official listing, the reported withdrawal and why Ruby Red is not Ultra Red.',
     sections: [
       { id: 'origin', heading: 'Where did the Ruby Red discontinuation rumor start?', toc: 'Rumor origin', paragraphs: [
         'The current rumor traces to a September 8 post in the Monster Energy community. The poster said an email received that day named three U.S. products for discontinuation on or before October 1: Rehab Green Tea, Rio Punch, and Ultra Ruby Red. The claimed market and date make it more testable than vague social chatter.',
         'Commenters who identified themselves with distribution operations discussed slow sales and warehouse timing, which gives the report context. Those comments are still self-reported. Without the original corporate message, a distributor bulletin, or a visible national reset, they cannot be treated as an official announcement.'
       ]},
       { id: 'current-evidence', heading: 'What do Monster’s public sources say now?', toc: 'Current public evidence', paragraphs: [
-        'Monster’s U.S. Ultra Fantasy Ruby Red page remains active and describes 12- and 16-ounce sizes with shopping and store-finder actions. The broader U.S. flavor directory also includes the product. Major retailers still show individual cans in stock in at least some locations.',
-        'Monster’s 2025 Form 10-K listed Ultra Fantasy Ruby Red as part of the portfolio at December 31, 2025. Those sources establish that it was current before the rumor and is still being presented publicly. They do not tell us whether an October 2026 distributor stop has been scheduled internally.'
+        'The official product page and U.S. directory were both rechecked December 10. The product page identifies Ruby Red as grapefruit-flavored. That establishes the exact product being discussed, not a guarantee that a nearby retailer can replenish it.',
+        'The 2025 Form 10-K is historical portfolio evidence. The newer public listing and the reported withdrawal can coexist: marketing pages and distributor ordering do not necessarily change together. We have no authenticated internal schedule to resolve that gap.'
+      ]},
+      { id: 'ruby-vs-red', heading: 'Is Ruby Red the same as Ultra Red?', toc: 'Ruby Red vs. Ultra Red', paragraphs: [
+        'No. Ultra Fantasy Ruby Red and <a href="journal/is-monster-ultra-red-discontinued.html">Ultra Red</a> are separate named products. A report about the older red can cannot automatically be applied to the pink Ruby Red can.',
+        'When searching store listings, use the full name and compare the actual photo. An abbreviated title such as red Monster is too ambiguous to establish flavor, size or status. The <a href="discontinued-monster-energy-flavors.html#current-status">Monster status summary</a> keeps the two entries separate.'
       ]},
       { id: 'october', heading: 'Why the October 1 date matters', toc: 'October timing', paragraphs: [
         'October 1 has now passed. The arrival of a rumored date does not validate it. We have not authenticated the original email or independently established when U.S. production or distributor ordering ends. A store can sell remaining cans after either event.',
@@ -609,16 +614,16 @@ export const reports = [
       ]}
     ],
     faq: [
-      { question: 'Is Monster Ultra Fantasy Ruby Red discontinued?', answer: 'As of October 9, a U.S. withdrawal is reported but a completed nationwide exit is not independently verified. October 1 is not an authenticated cutoff.' },
-      { question: 'Did Monster announce the discontinuation?', answer: 'No public Monster announcement was found. The claim comes from a reported corporate email that has not been independently authenticated.' },
+      { question: 'Is Monster Ultra Fantasy Ruby Red discontinued?', answer: 'As of December 10, a U.S. withdrawal is reported but a completed nationwide exit is not independently verified. Monster still lists it publicly; October 1 is not an authenticated cutoff.' },
+      { question: 'Did Monster announce the discontinuation?', answer: 'The official pages checked here do not announce a cutoff. A community email claim and later publication reporting are not the same as an authenticated manufacturer notice.' },
       { question: 'Why is it still in stores?', answer: 'Retail inventory can remain after production or ordering changes. A shelf sighting alone does not establish future replenishment.' },
       { question: 'Could Ruby Red continue outside the U.S.?', answer: 'Yes. International markets follow different launch and discontinuation schedules.' }
     ],
     sources: [
       { label: 'Reddit r/monsterenergy: September 8 U.S. discontinuation report', url: monsterRumor, note: 'original community claim; unverified' },
-      { label: 'Monster Energy U.S.: Ultra Fantasy Ruby Red', url: 'https://www.monsterenergy.com/en-us/energy-drinks/zero-sugar/ultra-fantasy-ruby-red/', note: 'current public page reviewed September 11, 2026' },
+      { label: 'Monster Energy U.S.: Ultra Fantasy Ruby Red', url: 'https://www.monsterenergy.com/en-us/energy-drinks/zero-sugar/ultra-fantasy-ruby-red/', note: 'Product identity, sizes and label details checked December 10, 2026' },
       { label: 'Sporked: planned departures before 2027', url: monsterSeptemberUpdate, note: 'September 28, 2026; secondary reporting, not independently authenticated manufacturer instructions' },
-      { label: 'Monster: U.S. product directory', url: monsterCatalog, note: 'checked October 9, 2026; still includes Ruby Red' },
+      { label: 'Monster: U.S. product directory', url: monsterCatalog, note: 'checked December 10, 2026; still includes Ruby Red' },
       { label: 'Monster Beverage 2025 Form 10-K', url: monsterFiling, note: 'year-end portfolio evidence' },
       { label: 'Sinebrychoff: Finland Ruby Red launch', url: 'https://www.sinebrychoff.fi/newsroom/monster-ultra-fantasy-ruby-red/', note: 'international context dated August 10, 2026' }
     ]
@@ -676,15 +681,16 @@ export const reports = [
   },
   {
     slug: 'is-monster-rio-punch-being-discontinued',
-    modifiedDate: '2026-10-09',
+    modifiedDate: '2026-12-10',
     brand: 'Monster Energy', product: 'Juice Monster Rio Punch', theme: 'yellow', statusKey: 'rumor', statusLabel: 'Rumored, not confirmed', lane: 'U.S. discontinuation watch', readTime: 9,
     title: 'Is Monster Rio Punch being discontinued?', seoTitle: 'Is Monster Rio Punch Being Discontinued? 2026 U.S. Rumor',
-    description: 'October 9 update: Rio Punch is named in reporting about a U.S. exit before 2027. Read the evidence, current Monster listing and limits of the October 1 claim.',
-    deck: 'Later reporting continues to name Rio Punch for a planned U.S. exit. The original October 1 date has passed, but it has not become a verified cutoff simply with time.',
+    description: 'December 10 Rio Punch check: its official U.S. listing remains live while withdrawal before 2027 is reported. Can details, buying checks and what remains unverified.',
+    deck: 'A reported future exit is not a verified last-sale date. We checked the U.S. product record again and separated it from the withdrawal claims.',
     answerHeading: 'Rio Punch is rumored to be ending in the U.S., but it is not confirmed.',
-    answer: 'As of October 9, 2026, a completed nationwide exit is not independently verified. Sporked’s September 28 report includes Rio Punch among planned departures before 2027. Monster still lists the drink in its U.S. directory. We have not authenticated a production or distributor cutoff.',
-    sidebar: 'Updated October 9. Later reporting supports continued scrutiny, not an invented nationwide last-can date.', evidenceGrade: 'Dated reporting / not independently confirmed', evidenceNote: 'Named-publication coverage and an official catalog check, without an authenticated final-shipment notice.',
-    image: 'assets/images/journal/monster-rio-punch.webp', imageAlt: 'One Juice Monster Rio Punch 16 ounce can', caption: 'Rio Punch remains publicly listed while the reported October 2026 exit is investigated.', imageCredit: 'Smouk product packshot',
+    answer: 'As of December 10, 2026, Rio Punch remains on Monster\'s official U.S. product page and directory. Sporked\'s September 28 report describes an exit before 2027. We have not independently verified a completed nationwide withdrawal or an authenticated production cutoff.',
+    facts: [['Status', 'Reported future U.S. exit; completed withdrawal unverified'], ['U.S. can', '16 fl oz'], ['Label details', '160 mg caffeine; 140 calories per 16 fl oz'], ['Flavor description', 'Papaya, vanilla ice cream and black currant, according to Monster']],
+    sidebar: 'December 10: still officially listed. A planned exit is not a nationwide last-can sale date.', evidenceGrade: 'Dated reporting / not independently confirmed', evidenceNote: 'Product and directory rechecked December 10; no authenticated final-shipment notice.',
+    image: 'assets/images/journal/monster-rio-punch.webp', imageAlt: 'One Juice Monster Rio Punch 16 ounce can', caption: 'Rio Punch reference packaging. Match the market and can size when comparing listings.', imageCredit: 'Smouk product packshot',
     cardCopy: 'The latest evidence on a reported U.S. withdrawal, surviving product listings and the unverified October cutoff.',
     sections: [
       { id: 'report', heading: 'Where the Rio Punch rumor comes from', toc: 'Rumor source', paragraphs: [
@@ -692,8 +698,14 @@ export const reports = [
         'Other commenters discussed distributor sales and warehouse expectations, but those identities and statements cannot be independently authenticated from the thread. The original email itself has not been published as a verifiable document.'
       ]},
       { id: 'public-record', heading: 'What the public Monster record shows', toc: 'Public record', paragraphs: [
+        'The <a href="https://www.monsterenergy.com/en-us/energy-drinks/juice-monster/rio-punch/" target="_blank" rel="noopener noreferrer">official U.S. Rio Punch page</a> was rechecked December 10. The figures above refer to the U.S. 16-ounce can; an overseas can can have different volume and label information. We are reporting the brand\'s flavor description, not a firsthand taste test.',
         'Monster launched Juice Monster Rio Punch in the United States in early 2024 and highlighted it in investor materials. The company’s 2025 Form 10-K still lists Rio Punch among Juice Monster products, and the current broad flavor directory continues to expose it.',
         'Those sources establish the product’s official history and current public presentation. They do not rule out a later internal discontinuation schedule, especially when the claimed date falls after the filing period.'
+      ]},
+      { id: 'buying-check', heading: 'Should you stock up because of the report?', toc: 'Before buying a case', paragraphs: [
+        'A withdrawal report alone is not a reason to accept any asking price. Check your usual local store and the manufacturer\'s store locator before paying a scarcity premium. Compare shipping-inclusive cost per can and ask for the actual batch photos.',
+        'For an unavailable listing, ask whether the seller is simply out of stock or whether their supplier has closed ordering. Those answers mean different things. We would need dated, attributable distribution evidence before turning a local experience into a national cutoff.',
+        'Other fruit-flavored Monster drinks are not interchangeable replacements for Rio Punch. Our <a href="discontinued-monster-energy-flavors.html#current-status">Monster status guide</a> helps compare names and versions without promising an identical taste.'
       ]},
       { id: 'retail', heading: 'How retail changes should be interpreted', toc: 'Retail signals', paragraphs: [
         'Rio Punch can already be unevenly distributed, so a missing can in one store should not be treated as confirmation. The meaningful pattern would be removal from chain planograms, closed distributor ordering, and sustained non-replenishment across unrelated markets.',
@@ -705,8 +717,8 @@ export const reports = [
       ]}
     ],
     faq: [
-      { question: 'Is Monster Rio Punch discontinued?', answer: 'As of October 9, its U.S. withdrawal is reported but a completed nationwide exit is not independently verified. The original October 1 claim remains unverified.' },
-      { question: 'Has Monster announced the change publicly?', answer: 'No public Monster announcement was found during this review.' },
+      { question: 'Is Monster Rio Punch discontinued?', answer: 'As of December 10, its U.S. withdrawal is reported but a completed nationwide exit is not independently verified. It is still officially listed; the original October 1 claim remains unverified.' },
+      { question: 'Has Monster announced a final sale date?', answer: 'The official product and directory pages checked here do not specify one. We have not authenticated a production or distributor cutoff.' },
       { question: 'When did Rio Punch launch?', answer: 'Monster documented the U.S. launch in early 2024.' },
       { question: 'Could Rio Punch remain available abroad?', answer: 'Yes. Country lineups and discontinuation schedules can differ.' }
     ],
@@ -714,9 +726,9 @@ export const reports = [
       { label: 'Reddit r/monsterenergy: September 8 U.S. discontinuation report', url: monsterRumor, note: 'original community claim; unverified' },
       { label: 'Monster Beverage 2024 first-quarter release', url: 'https://www.sec.gov/Archives/edgar/data/865752/000110465924056393/tm2413295d1_ex99-1.htm', note: 'official U.S. launch evidence' },
       { label: 'Sporked: planned departures before 2027', url: monsterSeptemberUpdate, note: 'September 28, 2026; later secondary reporting' },
-      { label: 'Monster: U.S. product directory', url: monsterCatalog, note: 'checked October 9, 2026; still includes Rio Punch' },
+      { label: 'Monster: U.S. product directory', url: monsterCatalog, note: 'checked December 10, 2026; still includes Rio Punch' },
       { label: 'Monster Beverage 2025 Form 10-K', url: monsterFiling, note: 'lists Rio Punch in the year-end portfolio' },
-      { label: 'Monster Energy U.S.: current flavor directory', url: monsterCatalog, note: 'reviewed September 11, 2026' }
+      { label: 'Monster Energy U.S.: Rio Punch product page', url: 'https://www.monsterenergy.com/en-us/energy-drinks/juice-monster/rio-punch/', note: 'U.S. can size, flavor description and label details checked December 10, 2026' }
     ]
   },
   {

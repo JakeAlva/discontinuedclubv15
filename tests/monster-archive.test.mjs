@@ -34,7 +34,7 @@ test('timeline is crawlable without scripts and explicitly qualifies incomplete 
   assert.match(html, /documented-by year is not an invented launch or retirement date/);
   assert.match(html, /data-archive-filters hidden/);
   assert.match(html, /assets\/monster-archive.js\?v=91/);
-  assert.match(await read('sitemap-pages.xml'), /discontinued-monster-energy-flavors.html<\/loc><lastmod>2026-10-09/);
+  assert.match(await read('sitemap-pages.xml'), /discontinued-monster-energy-flavors.html<\/loc><lastmod>2026-12-10/);
 });
 
 test('each flavor has a real, locally available packaging image and credit', async () => {

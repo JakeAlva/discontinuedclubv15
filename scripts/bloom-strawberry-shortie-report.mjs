@@ -5,14 +5,15 @@ const bjs = 'https://www.bjs.com/product/bloom-sparkling-energy-frosty-faves-lim
 export const bloomStrawberryShortieReport = {
   slug: 'bloom-strawberry-shortie-release-date-where-to-buy',
   brand: 'Bloom', product: 'Bloom Strawberry Shortie', theme: 'red',
-  statusKey: 'launch', statusLabel: 'October rollout', lane: 'Energy drink news',
-  checkedDate: '2026-10-08', readTime: 5,
-  title: 'Bloom Strawberry Shortie is arriving before the rest of the treats.',
+  statusKey: 'launch', statusLabel: 'Released; local stock varies', lane: 'Energy drink news',
+  checkedDate: '2026-10-08', modifiedDate: '2026-12-10', readTime: 5,
+  title: 'Bloom Strawberry Shortie: where to buy and which pack to choose',
   seoTitle: 'Bloom Strawberry Shortie: Release Date, Caffeine & Where to Buy',
-  description: 'Bloom Strawberry Shortie begins its October 2026 rollout. See verified retailer listings, caffeine details and when Cotton Candy and Lemon Freezie follow.',
-  deck: 'The pink-and-purple can is more than a preview. Here is what is arriving now, what is still ahead and how to find the right pack.',
-  answerHeading: 'Strawberry Shortie comes first. The other two follow in January.',
-  answer: 'Keurig Dr Pepper says Bloom Strawberry Shortie becomes available beginning in October 2026. Cotton Candy and Lemon Freezie are scheduled for January 2027. The three flavors share a treats-inspired theme, but they do not share one release window.',
+  description: 'Bloom Strawberry Shortie has launched. Compare Target singles with the Frosty Faves pack, check caffeine, and separate it from the January 2027 flavors.',
+  deck: 'Strawberry Shortie is no longer just an upcoming flavor. The useful choice now is a single can or a mixed case, with the right flavors inside.',
+  answerHeading: 'Strawberry Shortie has launched; the other two treats are scheduled for January.',
+  answer: 'The October 2026 release window has passed, and Target and BJ\'s have Strawberry Shortie product listings as of our December 10 check. KDP schedules Cotton Candy and Lemon Freezie for January 2027. Check your local store before making a trip.',
+  facts: [['Single can', '12 fl oz; Target TCIN 1013338580'], ['Frosty Faves case', '18 cans: six each of Strawberry Shortie, Shirley Temple and Glacier Crush'], ['Caffeine', '180 mg per 12 fl oz can'], ['Sugar / calories', '0 g sugar / 10 calories']],
   sidebar: 'Manufacturer timing confirmed, with U.S. retailer listings for Strawberry Shortie.',
   evidenceGrade: 'Announcement + retailer records',
   evidenceNote: 'Single-can and variety-pack listings are checked separately; neither guarantees stock in every ZIP code.',
@@ -45,19 +46,21 @@ export const bloomStrawberryShortieReport = {
       'Our <a href="journal/ghost-aw-root-beer-energy-drink-permanent-2027.html">GHOST A&amp;W report</a> covers a separate example of how a limited release and a permanent product plan can differ. The evidence has to follow the specific brand and item.'
     ]}
   ],
-  statusParagraphs: ['October rollout means there is a documented release window and supporting retail records. It is not a claim that we have visited every store, tested the drink or verified a universal shelf date.'],
+  statusParagraphs: ['Released means the announced window has arrived and retailer product records support the launch. It does not mean every location has stock, and it does not establish that the flavor is permanent.'],
   buyerHeading: 'What we would check before ordering',
   buyerParagraphs: ['Match the flavor on the can, the package quantity and the fulfillment location. A listing for a mixed case should name every included flavor. Discontinued Club does not currently sell Strawberry Shortie or take advance orders for the later releases.'],
   faqHeading: 'Bloom flavor questions',
   faq: [
+    { question: 'Is Bloom Strawberry Shortie out yet?', answer: 'Yes. Its announced release window began in October 2026. Target single-can and BJ\'s variety-pack listings were rechecked December 10; availability depends on your location.' },
+    { question: 'Does Frosty Faves include Cotton Candy or Lemon Freezie?', answer: 'No. The cited pack contains Strawberry Shortie, Shirley Temple and Glacier Crush. The other two treats have a separate January 2027 plan.' },
     { question: 'Is Strawberry Shortie in the Frosty Faves pack?', answer: 'Yes. The BJ\'s listing includes it with Shirley Temple and Glacier Crush, rather than the two later treats-themed flavors.' },
     { question: 'Is Strawberry Shortie confirmed permanent?', answer: 'We have not found a permanent-status commitment or an end date in the announcement reviewed. A limited-edition variety pack does not settle the standalone flavor\'s future.' },
     { question: 'Have you tasted it?', answer: 'Not yet. The flavor description here comes from the announcement and product listing, not a hands-on review.' }
   ],
-  disclosure: 'Independent reporting, not sponsored by Bloom, Keurig Dr Pepper, Target or BJ\'s. Retail listings were checked October 8, 2026; availability can change.',
+  disclosure: 'Independent reporting, not sponsored by Bloom, Keurig Dr Pepper, Target or BJ\'s. The announcement and retailer records were rechecked December 10, 2026; availability can change. No firsthand taste test is claimed.',
   sources: [
     { label: 'Keurig Dr Pepper: beverage innovation announcement', url: announcement, note: 'October 5, 2026; flavor-specific release schedule' },
-    { label: 'Target: Strawberry Shortie single can', url: target, note: 'Product identity, label claims and packshot' },
-    { label: 'BJ\'s: Frosty Faves variety pack', url: bjs, note: 'Assortment contents, ingredients and product warning' }
+    { label: 'Target: Strawberry Shortie single can', url: target, note: 'Product identity and label details rechecked December 10, 2026' },
+    { label: 'BJ\'s: Frosty Faves variety pack', url: bjs, note: 'Assortment contents rechecked December 10, 2026' }
   ]
 };

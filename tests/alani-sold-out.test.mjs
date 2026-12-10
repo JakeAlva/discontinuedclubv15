@@ -43,8 +43,9 @@ test('Alani archive stays indexable and has no purchase action', async () => {
   assert.ok((await read('sitemap-sold.xml')).includes(`/sold/${slug}`));
   assert.ok((await read('_redirects')).includes(`/products/${slug}  /sold/${slug}  301`));
   const article = await read('journal/is-alani-nu-lime-slush-discontinued.html');
-  assert.match(article, /sold-out reserve four-pack archive/);
-  assert.match(article, /no Lime Slush packs available to purchase/);
+  assert.match(article, /October sold-out batch/);
+  assert.match(article, /current Lime Slush four-pack listing/);
+  assert.match(article, /not the status of every later listing/);
   assert.doesNotMatch(article, /article-shop-callout|currently lists a four-pack/);
   assert.ok((await readFile(resolve(root, `assets/images/sold/branded/${id}.webp`))).length > 1000);
 });

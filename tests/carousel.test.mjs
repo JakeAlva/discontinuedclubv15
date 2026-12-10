@@ -107,8 +107,9 @@ test('live Alani single cans replace the Halloween campaign without reviving sol
     assert.ok((await stat(resolve(root, 'assets/images/campaign/scenes/alani-pair-' + size + '.webp'))).size > 10000);
   }
   const journal = await readFile(resolve(root, 'journal/is-alani-nu-lime-slush-discontinued.html'), 'utf8');
-  assert.match(journal, /Neither archive is a preorder/);
-  assert.match(journal, /not an announcement of new production or a manufacturer relaunch/);
+  assert.match(journal, /October sold-out batch/);
+  assert.match(journal, /not the status of every later listing/);
+  assert.match(journal, /current Lime Slush four-pack listing/);
   assert.ok((await readFile(resolve(root, 'sitemap-journal.xml'), 'utf8')).includes('is-alani-nu-lime-slush-discontinued.html'));
   assert.doesNotMatch(html, /<meta name="robots" content="noindex/);
 });

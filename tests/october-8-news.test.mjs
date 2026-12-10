@@ -32,7 +32,7 @@ test('October 8 reports have crawlable links, accurate dates and real high-resol
     assert.doesNotMatch(html, /article-shop-callout|data-add-to-cart|For older full cans/);
     const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
     assert.equal(schema[0].datePublished, '2026-10-08');
-    assert.equal(schema[0].dateModified, '2026-10-08');
+    assert.equal(schema[0].dateModified, report.slug === 'bloom-strawberry-shortie-release-date-where-to-buy' ? '2026-12-10' : '2026-10-08');
     assert.equal(schema[0].headline, report.title);
     assert.equal(schema[0].mainEntityOfPage, canonical);
     assert.equal(schema[0].image, `https://discontinuedclub.com/${report.image}`);

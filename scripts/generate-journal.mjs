@@ -7,6 +7,7 @@ import { generateJournalLibrary } from './generate-journal-library.mjs';
 const root = resolve(import.meta.dirname, '..');
 const journalDirectory = resolve(root, 'journal');
 const defaultCheckedDate = '2026-09-11';
+const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 const reportCheckedDate = (report) => report.checkedDate || defaultCheckedDate;
 const checkedLabelFor = (report) => new Intl.DateTimeFormat('en-US', {
   month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC'
@@ -149,7 +150,7 @@ function articleMarkup(report) {
       </header>
       <div class="container article-layout">
         <div class="article-body">
-          <section class="article-answer" aria-labelledby="short-answer"><div class="section-kicker">The short answer</div><h2 id="short-answer">${report.answerHeading}</h2><p>${report.answer}</p></section>
+          <section class="article-answer" aria-labelledby="short-answer"><div class="section-kicker">The short answer</div><h2 id="short-answer">${report.answerHeading}</h2><p>${report.answer}</p>${report.facts ? `<dl class="article-facts">${report.facts.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl>` : ''}</section>
           ${sections}
           <section id="status-language"><h2>How to read this status</h2>${statusExplanation(report)}</section>
           ${buyerNotes}

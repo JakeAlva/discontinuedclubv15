@@ -88,7 +88,7 @@ test('journal separates U.S. discontinuations, current formats, and unconfirmed 
   ]);
   for (const report of rumors) {
     assert.match(report.statusLabel, /not confirmed/i);
-    assert.equal(report.modifiedDate, '2026-10-09');
+    assert.equal(report.modifiedDate, /Ruby Red|Rio Punch/.test(report.product) ? '2026-12-10' : '2026-10-09');
     assert.match(report.answer, /September 28/i);
     assert.match(report.answer, /not independently|unconfirmed|not manufacturer-confirmed/);
   }

@@ -31,7 +31,7 @@ test('October 7 stories have crawlable discovery, accurate schema and verified i
     assert.doesNotMatch(html, /article-shop-callout|data-add-to-cart|For older full cans/);
     const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
     assert.equal(schema[0].datePublished, '2026-10-07');
-    assert.equal(schema[0].dateModified, '2026-10-07');
+    assert.equal(schema[0].dateModified, report === ghost ? '2026-12-10' : '2026-10-07');
     assert.equal(schema[0].headline, report.title);
     assert.equal(schema[0].mainEntityOfPage, canonical);
     assert.equal(schema[1].mainEntity.length, report.faq.length);

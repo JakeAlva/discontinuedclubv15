@@ -110,16 +110,17 @@ test('October 12 reports are discoverable in static links, search, sitemap and a
   }
 });
 
-test('Lime Slush history is corrected without inventing a confirmed return or changing publication date', async () => {
-  assert.equal(lime.statusKey, 'rumor');
-  assert.match(lime.answer, /not found a verified Alani Nu announcement/);
+test('Lime Slush availability is updated without validating the earlier rumored return date', async () => {
+  assert.equal(lime.statusKey, 'current');
+  assert.match(lime.answer, /December 10 check found a Lime Slush purchase option/);
+  assert.match(lime.answer, /does not verify the previously rumored November 1 date/);
   assert.equal(java.statusKey, 'launch');
   assert.match(java.answer, /200 mg/);
   const old = await read('journal/is-alani-nu-lime-slush-discontinued.html');
   const graph = JSON.parse(old.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1])['@graph'];
   assert.equal(graph[0].datePublished, '2026-09-11');
-  assert.equal(graph[0].dateModified, '2026-10-25');
+  assert.equal(graph[0].dateModified, '2026-12-10');
   assert.ok(old.includes(`journal/${lime.slug}.html`));
-  assert.match(old, /sold-out reserve four-pack archive/);
-  assert.match(old, /Earlier wording was too definite/);
+  assert.match(old, /October sold-out batch/);
+  assert.match(old, /current Lime Slush four-pack listing/);
 });
