@@ -5,13 +5,13 @@ import sharp from 'sharp';
 import { XMLParser } from 'fast-xml-parser';
 import { catalog, categories, directPriceCents, maxQuantity, storeConfig } from '../lib/store-catalog.mjs';
 import createCheckout from '../netlify/functions/create-checkout.mjs';
+import { currentSnapshot } from './helpers/current-inventory.mjs';
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 const audit = JSON.parse(await read('data/ebay-new-drinks-2026-10-15.json'));
 const expectedPrices = [771, 1929, 2412, 3376, 1929];
 const soldIds = new Set(['407293533835']);
-const latestAudit = JSON.parse(await read('data/ebay-inventory-update-2026-11-02.json'));
-const currentQuantities = new Map(latestAudit.activeSnapshot.map(([id, , quantity]) => [id, quantity]));
+const currentQuantities = new Map(currentSnapshot.map(([id, , quantity]) => [id, quantity]));
 
 test('remaining October 15 drinks match verified eBay unit counts, prices and packaged weights', () => {
   for (const [index, record] of audit.listings.entries()) {

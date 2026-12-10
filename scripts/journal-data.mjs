@@ -1,4 +1,5 @@
 import { pepsiPeepsHistoryReport } from './pepsi-peeps-history-report.mjs';
+import { bloomPopEnergyGuide, liquidDeathTeaEnergyGuide } from './december-10-drink-guides.mjs';
 import { seasonalDrinkGiftGuide, decemberHockeyJerseys, pearScareInStock } from './december-shop-journal.mjs';
 import { pepsiSodaShopHistoryReport } from './pepsi-soda-shop-history-report.mjs';
 import { nikeCollegeGlovesReport } from './nike-college-gloves-report.mjs';
@@ -100,6 +101,8 @@ const monsterRumor = 'https://www.reddit.com/r/monsterenergy/comments/1wac5x6/ba
 const monsterSeptemberUpdate = 'https://sporked.com/article/heres-all-12-monster-energy-drinks-being-discontinued-by-2027/';
 
 export const reports = [
+  bloomPopEnergyGuide,
+  liquidDeathTeaEnergyGuide,
   pearScareInStock,
   decemberHockeyJerseys,
   seasonalDrinkGiftGuide,

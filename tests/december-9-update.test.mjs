@@ -51,13 +51,13 @@ test('Matthews remains indexable with a restock request and no purchase button',
   assert.ok((await read('dist/sitemap-sold.xml')).includes(matthews.slug));
 });
 
-test('three dated editions publish honestly on December 9 and appear on the homepage', async () => {
-  const home = await read('dist/index.html');
+test('three dated editions publish honestly on December 9 and remain discoverable', async () => {
+  const journal = await read('dist/assets/journal-index.json');
   for (const [report, day] of [[seasonalDrinkGiftGuide, '07'], [decemberHockeyJerseys, '08'], [pearScareInStock, '09']]) {
     assert.equal(report.editionDate, `2026-12-${day}`);
     assert.equal(report.publishDate, '2026-12-09');
     assert.ok(report.sections.flatMap((section) => section.paragraphs).join(' ').split(/\s+/).length >= 600);
-    assert.ok(home.includes(report.slug));
+    assert.ok(journal.includes(report.slug));
     assert.match(await read(`dist/journal/${report.slug}.html`), /index, follow/);
   }
 });

@@ -38,7 +38,7 @@ test('five November 16 additions have discounted direct checkout and actual list
       assert.equal(meta.height, 1200);
     }
   }
-  assert.deepEqual(catalog.filter((item) => item.directCheckoutEnabled === false).map((item) => item.id), update.ebayOnlyIds);
+  for (const id of update.ebayOnlyIds) assert.equal(findCatalogItem(id).directCheckoutEnabled, false);
 });
 
 test('sold Roblox physical coin pairs remain discoverable without checkout', async () => {

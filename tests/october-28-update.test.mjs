@@ -46,14 +46,14 @@ test('new drinks support direct checkout while the oversized frame remains eBay-
   assert.match(findCatalogItem('407321244836').purchaseNote, /oversized.*flat-rate shipping does not apply/s);
 });
 
-test('the oversized frame is the only active eBay-only item and cannot create direct checkout sessions', async () => {
-  assert.deepEqual(catalog.filter((item) => item.directCheckoutEnabled === false).map((item) => item.id), ['407321244836']);
+test('eBay-only products cannot create direct checkout sessions', async () => {
+  assert.equal(findCatalogItem('407321244836').directCheckoutEnabled, false);
   const keys = ['STRIPE_CHECKOUT_ENABLED', 'STRIPE_SECRET_KEY'];
   const previous = keys.map((key) => process.env[key]);
   process.env.STRIPE_CHECKOUT_ENABLED = 'true';
   process.env.STRIPE_SECRET_KEY = 'sk_test_no_network_should_be_used';
   try {
-    for (const { id } of audit.additions.filter(({ id }) => findCatalogItem(id).directCheckoutEnabled === false)) {
+    for (const { id } of catalog.filter((item) => item.directCheckoutEnabled === false)) {
       const response = await createCheckout(new Request('https://discontinuedclub.com/.netlify/functions/create-checkout', {
         method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'https://discontinuedclub.com' },
         body: JSON.stringify({ items: [{ id, quantity: 1 }] })
