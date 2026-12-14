@@ -28,7 +28,7 @@ test('October 19 listings reflect subsequent verified sales and relistings', () 
     assert.equal(maxQuantity(item), current.get(id)?.quantity ?? quantity, `${id} quantity`);
   }
   assert.equal(categories.all.count, currentSnapshot.length + catalog.filter((item) => item.websiteOnly).length);
-  assert.equal(categories.drinks.count, 42);
+  assert.equal(categories.drinks.count, 41);
   assert.equal(categories.home.count, 3);
   assert.equal(categories['kids-shoes'].count, 10);
   assert.equal(catalog.at(-1).id, '406760868081');

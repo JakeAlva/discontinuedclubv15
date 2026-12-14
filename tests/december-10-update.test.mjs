@@ -20,7 +20,7 @@ test('December 10 audit preserves site exclusives and updates only verified inve
   assert.equal(maxQuantity(item('406738017949')), 1);
   assert.ok(item('406738017949').websiteOnly);
   assert.equal(item('407329572793').ebayItemId, '407413063604');
-  assert.equal(categories.all.count, 84);
+  assert.equal(categories.all.count, catalog.length);
   assert.equal(categories.apparel.count, 17);
 });
 
@@ -55,12 +55,12 @@ test('Carnage is described as caffeinated iced tea without changing its establis
   assert.match(await read('dist/index.html'), /Strawberry toaster-pastry-flavored iced tea/);
 });
 
-test('two substantial December 10 guides appear on the homepage, journal and sitemap', async () => {
+test('two substantial December 10 guides remain in the journal and sitemap', async () => {
   for (const report of [bloomPopEnergyGuide, liquidDeathTeaEnergyGuide]) {
     assert.equal(report.publishDate, '2026-12-10');
     const body = report.sections.flatMap((section) => section.paragraphs).join(' ');
     assert.ok(body.replace(/<[^>]*>/g, '').split(/\s+/).length >= 600);
-    for (const file of ['dist/index.html', 'dist/blog.html', 'dist/assets/journal-index.json', 'dist/sitemap-journal.xml']) {
+    for (const file of ['dist/blog.html', 'dist/assets/journal-index.json', 'dist/sitemap-journal.xml']) {
       assert.ok((await read(file)).includes(report.slug), file);
     }
     const html = await read(`dist/journal/${report.slug}.html`);

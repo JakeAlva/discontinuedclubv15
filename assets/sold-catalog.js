@@ -1,5 +1,19 @@
 window.DC_SOLD_CATALOG = [
   {
+    "id": "407205665076",
+    "category": "drinks",
+    "name": "Monster Juice Strawberry Lemonade",
+    "price": "$12.99",
+    "priceLabel": "Last listed price",
+    "brand": "Monster Energy",
+    "detail": "One full 16 fl oz can. This listing sold on December 11, 2026 and is out of stock here. No Discontinued Club restock date is confirmed.",
+    "soldOut": true,
+    "image": "407205665076.webp",
+    "slug": "monster-juice-strawberry-lemonade-407205665076",
+    "browsable": true,
+    "availableAgain": false
+  },
+  {
     "id": "407418234464",
     "category": "apparel",
     "name": "Fanatics Breakaway Toronto Maple Leafs Next Gen Auston Matthews #34 Jersey - 4XL",

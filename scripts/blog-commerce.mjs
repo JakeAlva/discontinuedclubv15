@@ -2,14 +2,16 @@ import { directPriceCents, formatMoney } from '../lib/store-catalog.mjs';
 
 // Curated from the leading Search Console / Netlify article pages on November 18.
 export const articleProducts = {
+  '/journal/monster-2027-flavors-ultra-aloha-pog-release-guide.html': { heading: 'Earlier Monster flavors from our shelves', note: 'These are older releases, not the new 2027 lineup. Check each listing for format and condition.', ids: ['407205333909', '407205596661', '407205565491'] },
+  '/journal/mountain-dew-baja-berry-sol-release-date-2027.html': { heading: 'Earlier Baja releases for collectors', note: 'These are older collectible releases, not Berry Sol or substitutes for a fresh taste test.', ids: ['406738070393', '407085080884', '406730391892'] },
   '/journal/pepsi-soda-shop-cream-soda-2021-history.html': { heading: 'The Cream Soda bottle', ids: ['406705689212'] },
   '/journal/nike-vapor-jet-8-duke-penn-state-gloves-guide.html': { heading: 'Compare the two pairs', note: 'Each listing is one pair in size 2XL, sold separately.', ids: ['407384251656', '407381590762'] },
   '/discontinued-monster-energy-flavors.html': { heading: 'Monster flavors from our shelves', ids: ['407205333909', '407205596661', '407205565491'] },
   '/journal/ghost-aw-root-beer-energy-drink-permanent-2027.html': { heading: 'More creamy flavor finds', note: 'These are different products, not Ghost A&W Root Beer.', ids: ['406705689212', '407329572793', '407205596661'] },
   '/discontinued-energy-drink-flavors-2026.html': { heading: 'Hard-to-find energy drinks', ids: ['407205333909', '407329572793', '407207373104'] },
-  '/journal/java-monster-dubai-chocolate-release-2026.html': { heading: 'Other Monster flavors in the store', note: 'These are not Java Monster Dubai Chocolate or coffee drinks.', ids: ['407205596661', '407205333909', '407205665076'] },
+  '/journal/java-monster-dubai-chocolate-release-2026.html': { heading: 'Other Monster flavors in the store', note: 'These are not Java Monster Dubai Chocolate or coffee drinks.', ids: ['407205596661', '407205333909', '407205565491'] },
   '/journal/is-coca-cola-cherry-float-discontinued.html': { heading: 'More cola flavors to explore', note: 'Different flavors, each with its own listing and condition details.', ids: ['407365323849', '406728820274', '406705689212'] },
-  '/journal/is-celsius-raspberry-acai-green-tea-discontinued.html': { heading: 'Other fruit-flavored energy drinks', note: 'These alternatives are not Celsius or green tea.', ids: ['407332173468', '407205665076', 'bloom-pear-scare'] },
+  '/journal/is-celsius-raspberry-acai-green-tea-discontinued.html': { heading: 'Other fruit-flavored energy drinks', note: 'These alternatives are not Celsius or green tea.', ids: ['407332173468', '407205333909', 'bloom-pear-scare'] },
   '/journal/starry-cranberry-blizz-zero-sugar-return-2026.html': { heading: 'Cranberry Blizz from our shelves', ids: ['406795510403'] },
   '/journal/is-alani-lime-slush-coming-back-return-rumor.html': { heading: 'Alani Nu from our shelves', ids: ['407347352383', '407329572793', '407332173468'] },
   '/discontinued-red-bull-flavors.html': { heading: 'Red Bull Editions from our shelves', ids: ['407207373104', '407203121847'] },

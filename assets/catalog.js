@@ -101,7 +101,6 @@ const DC_CATALOG = [
   { id: '407293531323', category: 'drinks', name: "Alani Nu Witch's Brew Mini - 8.4 oz 4-Pack", detail: "Four full, unopened 8.4 fl oz (248 mL) Witch's Brew Mini energy drink cans. One quantity is one four-pack; these are smaller than the separate 12 oz cans", condition: 'New', price: '$19.99', image: '407293531323.webp', maxQuantity: 2, brand: 'Alani Nu' },
   { id: '407290859464', category: 'drinks', name: 'Pepsi Blue Berry Cola - 2021 Bottle', detail: 'One full, unopened 16.9 fl oz (500 mL) bottle from the 2021 U.S. release. Older collectible stock, not a new production run', condition: 'New', price: '$12.99', image: '407290859464.webp', maxQuantity: 1, brand: 'Pepsi', purchaseNote: 'Sold as an older collectible bottle from 2021. An unopened seal is not a guarantee of freshness or suitability for drinking. No expiration date has been verified; contact us for label details before purchasing.' },
   { id: '407207373104', category: 'drinks', name: 'Red Bull Red Edition Sugar Free Watermelon (4-Pack)', detail: 'Four discontinued 12 fl oz watermelon energy drink cans', price: '$59.99', image: '407207373104.webp', featured: true },
-  { id: '407205665076', category: 'drinks', name: 'Monster Juice Strawberry Lemonade', detail: 'Limited discontinued energy and juice drink, full 16 fl oz can', price: '$12.99', image: '407205665076.webp', featured: true },
   { id: '407205596661', category: 'drinks', name: "Monster Reserve Peaches N' Creme (2-Pack)", detail: 'Two discontinued 16 fl oz energy drink cans', price: '$15.99', image: '407205596661.webp' },
   { id: '407205565491', category: 'drinks', name: 'Monster Reserve Watermelon (2-Pack)', detail: 'Two discontinued 16 fl oz energy drink cans', price: '$19.99', image: '407205565491.webp' },
   { id: '407205333909', category: 'drinks', name: 'Monster Energy Ultra Red (2-Pack)', detail: 'Two discontinued U.S. zero-sugar 16 fl oz energy drink cans', price: '$13.99', image: '407205333909.webp' },
@@ -266,8 +265,8 @@ DC_CATALOG.forEach((item) => {
 });
 
 const DC_CATEGORIES = {
-  all: { label: 'All items', count: 84 },
-  drinks: { label: 'Rare drinks', count: 42 },
+  all: { label: 'All items', count: 83 },
+  drinks: { label: 'Rare drinks', count: 41 },
   apparel: { label: 'Sports & apparel', count: 17 },
   'kids-shoes': { label: "Designer kids' shoes", count: 10 },
   collectibles: { label: 'Collectibles & cards', count: 8 },
