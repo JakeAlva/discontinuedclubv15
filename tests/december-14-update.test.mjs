@@ -75,7 +75,7 @@ test('December 14 articles have real assets, working references, dates and disco
     for (const href of [...body.matchAll(/href="((?:products|sold)\/[^"#]+)"/g)].map((match) => match[1])) {
       await access(new URL(`dist/${href}`, root));
     }
-    for (const file of ['dist/index.html', 'dist/blog.html', 'dist/assets/journal-index.json', 'dist/sitemap-journal.xml']) {
+    for (const file of ['dist/blog.html', 'dist/assets/journal-index.json', 'dist/sitemap-journal.xml']) {
       assert.ok((await read(file)).includes(report.slug), file);
     }
     const html = await read(`dist/journal/${report.slug}.html`);

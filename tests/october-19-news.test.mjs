@@ -56,8 +56,8 @@ test('news keeps current launches, future timing and limited returns distinct', 
   assert.match(arctic.answer, /not confirmation of a permanent/);
   assert.match(body(arctic), /not a case containing 24 Arctic Berry cans/);
   assert.match(arctic.evidenceNote, /September announcement/);
-  assert.match(arctic.disclosure, /sells the featured can/);
+  assert.match(arctic.disclosure, /previously sold the featured can/);
   const html = await read(`journal/${arctic.slug}.html`);
   assert.ok(html.includes(`href="${arctic.shop.href}"`));
-  assert.match(html, /Our single-can listing is now sold out/);
+  assert.match(html, /remains out of stock as of December 16/);
 });

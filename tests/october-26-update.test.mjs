@@ -20,6 +20,7 @@ const remaining = audit.activeSnapshot.filter(([id]) => currentSnapshot.some(([c
 const october28 = JSON.parse(await read('data/ebay-inventory-update-2026-10-28.json'));
 const november2 = JSON.parse(await read('data/ebay-inventory-update-2026-11-02.json'));
 const currentQuantities = new Map(currentSnapshot.map(([id, , quantity]) => [id, quantity]));
+const currentPrices = new Map(currentSnapshot.map(([id, price]) => [id, price]));
 
 test('website listings match the 75-listing October 26 snapshot less confirmed sales', () => {
   assert.equal(audit.activeSnapshot.length, 75);
@@ -28,7 +29,7 @@ test('website listings match the 75-listing October 26 snapshot less confirmed s
   for (const [previousId, price, quantity] of remaining) {
     const id = currentListingId(previousId);
     const item = catalog.find((row) => row.id === id);
-    const currentPrice = november16Update.priceChanges[id] ?? price;
+    const currentPrice = currentPrices.get(id) ?? price;
     assert.equal(parsePriceCents(item.price), currentPrice, `${id}: eBay reference price`);
     assert.equal(maxQuantity(item), currentQuantities.get(id) ?? quantity, `${id}: stock`);
     assert.equal(directPriceCents(item), Math.round(currentPrice * 0.965), `${id}: direct discount`);

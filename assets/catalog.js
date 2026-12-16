@@ -131,7 +131,7 @@ const DC_CATALOG = [
   { id: '407120051396', category: 'apparel', name: 'Michigan Wolverines Jordan Football Jersey', detail: 'Number 1 yellow and blue V-neck, men\'s size S', price: '$49.99', image: '3dd9f435b93f0c64.webp' },
   { id: '407063539708', category: 'apparel', name: 'Buffalo Sabres Jack Eichel Jersey', detail: 'NWT Fanatics NHL jersey, blue, men\'s size L', price: '$49.99', image: 'mockups/407063539708.webp' },
   { id: '407151646374', category: 'apparel', name: 'Pittsburgh Pirates Bell Jersey', detail: 'NWT Nike MLB jersey, black and yellow, men\'s size S', price: '$54.99', image: '4274a8f620dcdfbc.webp' },
-  { id: '407176877843', category: 'apparel', name: 'Anaheim Ducks Drysdale Jersey', detail: 'adidas NHL jersey, black, men\'s size 52', price: '$89.99', image: '45cd4bede45565c5.webp' },
+  { id: '407176877843', category: 'apparel', name: 'Anaheim Ducks Drysdale Jersey', detail: 'adidas NHL jersey, black, men\'s size 52', price: '$79.99', image: '45cd4bede45565c5.webp' },
   { id: '407064096234', category: 'apparel', name: "St. Louis Blues Ryan O'Reilly Jersey", detail: 'NWT adidas NHL jersey, blue, size 46', price: '$69.99', image: 'mockups/407064096234.webp' },
   { id: '407086613910', category: 'apparel', name: 'Los Angeles Kings Anze Kopitar Jersey', detail: 'NWT adidas captain NHL jersey, size 46', price: '$149.99', image: 'mockups/407086613910.webp' },
 
