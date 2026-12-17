@@ -6,25 +6,34 @@ export const clubApparelStory = {
   kind: 'brand-story',
   format: 'news-brief',
   checkedDate: '2026-12-16',
+  modifiedDate: '2026-12-17',
   slug: 'discontinued-club-t-shirts-hoodie-designs',
   brand: 'Discontinued Club',
   product: 'Discontinued Club T-Shirts and Hoodie',
-  theme: 'club', statusKey: 'feature', statusLabel: 'Behind the brand', lane: 'From the club', readTime: 4,
-  title: 'Discontinued Club T-Shirts & Hoodie: The Designs So Far',
-  seoTitle: 'Discontinued Club T-Shirts & Hoodie: Front & Back Designs',
-  description: 'See our camo Built to Last tee, guitar-mascot tee, classic-car tee and mascot hoodie, with front-and-back print views and plain-back details.',
-  deck: 'Three T-shirts, one sweatshirt, and a closer look at the graphics we have made for Discontinued Club. Here is what is on the front, what is on the back, and how the pieces fit together.',
-  answerHeading: 'A little more of the club, beyond the shipping box',
-  answer: 'If you have seen our mascot on a sticker or a package, these designs put that familiar face in another setting. The lineup includes a black camo-badge tee, two white heavyweight tees with different front and back graphics, and a black mascot hoodie. This is a look at the clothing we have made, not a new stock drop or an open preorder.',
-  sidebar: 'Three T-shirts and one hoodie. Both printed sides of the white tees are shown; the camo tee and hoodie have plain backs.',
+  theme: 'club', statusKey: 'feature', statusLabel: 'Sample stage', lane: 'From the club', readTime: 5,
+  title: 'Discontinued Club T-Shirts & Hoodie: The Sample Stage',
+  seoTitle: 'Discontinued Club T-Shirts & Hoodie: Samples & Supplier Testing',
+  description: 'Our clothing is in the sample stage. We have physical samples and are testing suppliers to find the best possible quality before a future release.',
+  deck: 'Our clothing is in the sample stage. We have physical samples in hand and are testing suppliers to find the best possible quality before bringing Discontinued Club apparel to customers.',
+  answerHeading: 'Real samples. Quality comes first.',
+  answer: 'This is more than concept artwork: we already have physical clothing samples. We are testing suppliers and evaluating quality before deciding what is ready to carry the Discontinued Club name. The designs below show where we are so far, not a finished retail collection or an open preorder.',
+  sidebar: 'Physical clothing samples are in hand. We are testing suppliers and quality; these designs are not a finished retail launch.',
   evidenceGrade: 'Our approved print proofs',
-  evidenceNote: 'The artwork shown comes from our approved Sticker Mule proofs. Jacob confirmed the two plain backs. These are mockups, not photographs of the finished garments.',
+  evidenceNote: 'We have physical clothing samples, but the images shown here are our approved Sticker Mule print proofs, not photographs of the samples. Our supplier testing is still underway.',
   image: 'assets/images/journal/dc-apparel-guitar-back.jpg', imageWidth: 643, imageHeight: 600,
   imageAlt: 'Back print of the white Discontinued Club guitar-mascot T-shirt',
   caption: 'The guitar-mascot tee: small logo up front, larger illustration on the back.',
-  cardCopy: 'Meet our camo tee, guitar-mascot tee, classic-car tee and mascot hoodie, with a closer look at the print on each side.',
+  cardCopy: 'Physical samples are here. See the designs while we test suppliers to find the best possible clothing quality before a future release.',
   relatedSlugs: ['bloom-pear-scare-in-stock-website-exclusive', 'seasonal-energy-drink-gift-guide-single-cans'],
   sections: [
+    {
+      id: 'sample-stage', heading: 'Why we are taking time with samples', toc: 'Samples & supplier testing',
+      paragraphs: [
+        'A graphic we like is only one part of a piece of clothing. We also want to be happy with the garment itself. That is why we are keeping this collection in the sample stage while we test suppliers and work toward the best quality clothing we can offer.',
+        'Having physical samples lets us evaluate clothing in person rather than choosing a supplier from a mockup alone. We are still making those decisions, so the pieces in this post are a progress update, not a promise of a final supplier, garment specification or release date.',
+        'The lineup so far includes a black camo-badge tee, two white heavyweight tees with front and back graphics, and a black mascot hoodie. Here is a closer look at each design while that work continues.'
+      ]
+    },
     {
       id: 'camo-tee', heading: 'The Built to Last camo tee', toc: 'Built to Last tee',
       overview: 'Built to Last',
@@ -82,16 +91,16 @@ export const clubApparelStory = {
       ]
     }
   ],
-  statusParagraphs: ['The images in this post are our approved Sticker Mule print proofs, showing the artwork and its placement. They are mockups rather than photographs of the finished clothing. The camo tee and hoodie have plain backs; the white tees each have two printed sides.'],
+  statusParagraphs: ['We have physical clothing samples in hand. The images in this post are our approved Sticker Mule print proofs, showing the artwork and its placement rather than photographs of those samples. Showing these proofs does not mean we have settled on a final supplier; supplier and quality testing are still underway. The camo tee and hoodie have plain backs; the white tees each have two printed sides.'],
   buyerHeading: 'Interested in one of these designs?',
-  buyerParagraphs: ['There is no clothing sale or preorder attached to this post. We have not announced a price, size run or release date for these designs here. <a href="contact.html">Tell us which design you like</a> and the size you would look for. A message is feedback, not an order or a reservation.'],
+  buyerParagraphs: ['There is no clothing sale or preorder attached to this post. We are still in the sample stage and want to finish evaluating suppliers and quality before announcing a release. We have not announced prices, a size range or a launch date. <a href="contact.html">Tell us which design you like</a> and the size you would look for. A message is feedback, not an order or a reservation.'],
   faqHeading: 'Shirt and sweatshirt questions',
   faq: [
     { question: 'Which Discontinued Club shirts have back prints?', answer: 'The white guitar-mascot tee and the white classic-car tee have both front and back prints. Both sides are pictured in this post.' },
     { question: 'What is on the back of the camo tee and hoodie?', answer: 'Both backs are plain black, with no rear print.' },
-    { question: 'Are these photos of the finished clothing?', answer: 'No. These are approved Sticker Mule print proofs showing the artwork and its placement.' },
-    { question: 'Can I buy these shirts or the hoodie now?', answer: 'This article is a design showcase, not a sale or preorder. Contact Discontinued Club to share interest; no price, size availability or launch date is promised here.' }
+    { question: 'Do you have physical clothing, or are these just mockups?', answer: 'We have physical clothing samples in hand and are testing suppliers to find the best possible quality. The images in this post are approved Sticker Mule print proofs, not photographs of those samples.' },
+    { question: 'Can I buy these shirts or the hoodie now?', answer: 'Not yet. The clothing is in the sample stage while we test suppliers and evaluate quality. This article is a progress update, not a sale or preorder, and we have not announced a price, size range or launch date.' }
   ],
-  disclosure: 'First-party design story from Discontinued Club. Approved Sticker Mule proofs are shown with the artwork intact; plain backs were confirmed by the owner.',
+  disclosure: 'First-party sample-stage update from Discontinued Club. Physical clothing samples are in hand and supplier testing is ongoing. Images are approved Sticker Mule print proofs; plain backs were confirmed by the owner.',
   sources: [{ label: 'About Discontinued Club and our packaging mascot', url: 'https://discontinuedclub.com/about.html', note: 'The shop and mascot context for this first-party story' }]
 };

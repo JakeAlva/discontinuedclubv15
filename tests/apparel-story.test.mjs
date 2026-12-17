@@ -29,7 +29,7 @@ test('apparel feature includes exactly the approved three tees and hoodie', asyn
   const html = await read(`dist/journal/${story.slug}.html`);
   assert.equal([...html.matchAll(/class="apparel-gallery(?: apparel-gallery-single)?"/g)].length, 4);
   assert.equal([...html.matchAll(/class="apparel-back-note"/g)].length, 2);
-  assert.match(html, /not photographs of the finished garments/);
+  assert.match(html, /not photographs of the samples/);
   assert.match(html, /no clothing sale or preorder/i);
   assert.doesNotMatch(html, /token=|tracking_token|artworks\/\d|R\d{9}|data-add-to-cart|U\.S\. conclusion|normal U\.S\. distribution/);
 });
@@ -40,6 +40,7 @@ test('brand story is crawlable, linked, dated and correctly attributed', async (
   const article = schema['@graph'].find((entry) => entry['@type'] === 'Article');
   assert.equal(article.author.name, 'Discontinued Club');
   assert.equal(article.datePublished, '2026-12-16');
+  assert.equal(article.dateModified, '2026-12-17');
   assert.equal(article.mainEntityOfPage, `https://discontinuedclub.com/journal/${story.slug}.html`);
   assert.match(html, /index, follow, max-image-preview:large/);
   assert.doesNotMatch(html, /undefined|\[object Object\]/);
@@ -52,6 +53,23 @@ test('brand story is crawlable, linked, dated and correctly attributed', async (
   }
   assert.ok(reports.includes(story));
   for (const slug of story.relatedSlugs) assert.ok(reports.some((report) => report.slug === slug));
+});
+
+test('sample-stage update distinguishes physical clothing from proof images', async () => {
+  assert.equal(story.statusLabel, 'Sample stage');
+  assert.match(story.deck, /physical samples in hand/);
+  assert.match(story.deck, /testing suppliers/);
+  assert.match(story.cardCopy, /Physical samples are here/);
+  const html = await read(`dist/journal/${story.slug}.html`);
+  assert.match(html, /<h1>Discontinued Club T-Shirts & Hoodie: The Sample Stage<\/h1>/);
+  assert.match(html, /id="sample-stage"/);
+  assert.match(html, /Updated December 17, 2026/);
+  assert.match(html, /We have physical clothing samples in hand/);
+  assert.match(html, /not a finished retail collection or an open preorder/);
+  assert.match(html, /supplier and quality testing are still underway/);
+  for (const file of ['dist/index.html', 'dist/blog.html']) {
+    assert.ok((await read(file)).includes(story.cardCopy), file);
+  }
 });
 
 test('brand features have their own filter, not a false in-stock status', async () => {

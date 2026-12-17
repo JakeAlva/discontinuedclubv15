@@ -142,7 +142,7 @@ function articleMarkup(report) {
       ${brandStory ? `<header class="apparel-masthead container">
         <div class="article-status-row"><span class="journal-status status-${report.statusKey}">${report.statusLabel}</span><span>${report.lane}</span></div>
         <h1>${report.title}</h1><p class="article-deck">${report.deck}</p>
-        <div class="article-byline"><span>By Discontinued Club</span><time datetime="${checkedDate}">Published ${checkedLabel}</time><span>${report.readTime} minute read</span></div>
+        <div class="article-byline"><span>By Discontinued Club</span><time datetime="${checkedDate}">Published ${checkedLabel}</time>${updatedLabel ? `<time datetime="${report.modifiedDate}">Updated ${updatedLabel}</time>` : ''}<span>${report.readTime} minute read</span></div>
         <nav class="apparel-overview" aria-label="Explore the four designs">${report.sections.filter((section) => section.gallery).map((section) => {
           const view = section.gallery[section.overviewImage || 0];
           return `<a href="${sectionHref(section.id)}"><img src="${view.src}" alt="${escapeHtml(view.alt)}" width="${view.width}" height="${view.height}" decoding="async"><span>${section.overview}</span></a>`;
