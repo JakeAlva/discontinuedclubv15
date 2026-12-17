@@ -44,7 +44,7 @@ function schemaMarkup(report) {
         dateModified: report.modifiedDate || checkedDate,
         mainEntityOfPage: articleUrl(report),
         image: imageUrl(report),
-        author: { '@type': 'Organization', name: 'Discontinued Club Research', url: 'https://discontinuedclub.com/about.html' },
+        author: { '@type': 'Organization', name: report.kind === 'brand-story' ? 'Discontinued Club' : 'Discontinued Club Research', url: 'https://discontinuedclub.com/about.html' },
         publisher: { '@type': 'Organization', name: 'Discontinued Club', logo: { '@type': 'ImageObject', url: 'https://discontinuedclub.com/assets/images/logo-mark-clean.png' } },
         articleSection: report.lane,
         about: { '@type': 'Thing', name: report.product }
@@ -84,6 +84,7 @@ function relatedReports(report) {
 }
 
 function articleMarkup(report) {
+  const brandStory = report.kind === 'brand-story';
   const checkedDate = reportCheckedDate(report);
   const checkedLabel = checkedLabelFor(report);
   const editionLabel = report.editionDate ? new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${report.editionDate}T00:00:00Z`)) : null;
@@ -98,7 +99,8 @@ function articleMarkup(report) {
   const sections = report.sections.map((section) => {
     const media = section.image;
     const figure = media ? `<figure class="article-inline-media"><img src="${media.src}" alt="${media.alt}" width="${media.width}" height="${media.height}" loading="lazy" decoding="async"><figcaption>${media.caption}</figcaption></figure>` : '';
-    return `<section id="${section.id}"><h2>${section.heading}</h2>${section.paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join('')}${figure}</section>`;
+    const gallery = section.gallery ? `<div class="apparel-gallery${section.gallery.length === 1 ? ' apparel-gallery-single' : ''}">${section.gallery.map((view) => `<figure><a href="${view.src}" target="_blank" rel="noopener noreferrer" aria-label="Open full-size image: ${escapeHtml(view.alt)}"><img src="${view.src}" alt="${escapeHtml(view.alt)}" width="${view.width}" height="${view.height}" loading="lazy" decoding="async"></a><figcaption>${view.caption}</figcaption></figure>`).join('')}</div>${section.plainBack ? `<p class="apparel-back-note"><strong>Back:</strong> ${escapeHtml(section.plainBack)}</p>` : ''}` : '';
+    return `<section id="${section.id}"><h2>${section.heading}</h2>${section.paragraphs.map((paragraph) => `<p>${paragraph}</p>`).join('')}${figure}${gallery}</section>`;
   }).join('\n          ');
   const imageCredit = report.imageCredit ? ` Image source: ${report.imageCredit}.` : '';
   const sectionHref = (id) => `journal/${report.slug}.html#${id}`;
@@ -136,8 +138,16 @@ function articleMarkup(report) {
   <div id="site-header"></div>
   <main>
     <nav class="breadcrumbs container" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><a href="blog.html">Journal</a><span>/</span><span>${report.product}</span></nav>
-    <article>
-      <header class="article-hero article-hero-${report.theme}">
+    <article${brandStory ? ' class="apparel-story"' : ''}>
+      ${brandStory ? `<header class="apparel-masthead container">
+        <div class="article-status-row"><span class="journal-status status-${report.statusKey}">${report.statusLabel}</span><span>${report.lane}</span></div>
+        <h1>${report.title}</h1><p class="article-deck">${report.deck}</p>
+        <div class="article-byline"><span>By Discontinued Club</span><time datetime="${checkedDate}">Published ${checkedLabel}</time><span>${report.readTime} minute read</span></div>
+        <nav class="apparel-overview" aria-label="Explore the four designs">${report.sections.filter((section) => section.gallery).map((section) => {
+          const view = section.gallery[section.overviewImage || 0];
+          return `<a href="${sectionHref(section.id)}"><img src="${view.src}" alt="${escapeHtml(view.alt)}" width="${view.width}" height="${view.height}" decoding="async"><span>${section.overview}</span></a>`;
+        }).join('')}</nav><p class="apparel-proof-note">Approved print proofs. The two white tees have front and back graphics; the camo tee and hoodie have plain backs.</p>
+      </header>` : `<header class="article-hero article-hero-${report.theme}">
         <div class="container article-hero-grid">
           <div class="article-hero-copy">
             <div class="article-status-row"><span class="journal-status status-${report.statusKey}">${report.statusLabel}</span><span>${report.lane}</span></div>${editionLabel ? `\n            <p class="article-edition"><time datetime="${report.editionDate}">${editionLabel} edition</time></p>` : ''}
@@ -147,26 +157,26 @@ function articleMarkup(report) {
           </div>
           <figure class="article-hero-media${report.imageWidth > report.imageHeight ? ' article-hero-media-wide' : ''}"><img src="${report.image}" alt="${report.imageAlt}" width="${report.imageWidth || 1200}" height="${report.imageHeight || 1200}" style="aspect-ratio: ${report.imageWidth >= report.imageHeight ? `${report.imageWidth} / ${report.imageHeight}` : '1 / 1'}" fetchpriority="high"><figcaption>${report.caption}${imageCredit}</figcaption></figure>
         </div>
-      </header>
+      </header>`}
       <div class="container article-layout">
         <div class="article-body">
-          <section class="article-answer" aria-labelledby="short-answer"><div class="section-kicker">The short answer</div><h2 id="short-answer">${report.answerHeading}</h2><p>${report.answer}</p>${report.facts ? `<dl class="article-facts">${report.facts.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl>` : ''}</section>
+          <section class="article-answer" aria-labelledby="short-answer"><div class="section-kicker">${brandStory ? 'The lineup' : 'The short answer'}</div><h2 id="short-answer">${report.answerHeading}</h2><p>${report.answer}</p>${report.facts ? `<dl class="article-facts">${report.facts.map(([label, value]) => `<div><dt>${escapeHtml(label)}</dt><dd>${escapeHtml(value)}</dd></div>`).join('')}</dl>` : ''}</section>
           ${sections}
-          <section id="status-language"><h2>How to read this status</h2>${statusExplanation(report)}</section>
+          <section id="status-language"><h2>${brandStory ? 'A note on the images' : 'How to read this status'}</h2>${statusExplanation(report)}</section>
           ${buyerNotes}
           ${shop}
           <section id="faq" class="article-faq"><div class="section-kicker">Frequently asked</div><h2>${report.faqHeading || `${report.product} questions`}</h2>${faqMarkup(report)}</section>
-          <section id="sources" class="article-sources"><div class="section-kicker">Evidence desk</div><h2>Sources checked</h2><ol>${sourceList(report)}</ol><p class="article-disclosure">${disclosure}${report.disclosure ? ' Last reviewed' : ' and was last reviewed'} ${updatedLabel || checkedLabel}. Individual source dates are noted above. Product status can change after that date; corrections are recorded when stronger evidence appears.</p></section>
+          <section id="sources" class="article-sources"><div class="section-kicker">${brandStory ? 'From the shop' : 'Evidence desk'}</div><h2>${brandStory ? 'About this story' : 'Sources checked'}</h2><ol>${sourceList(report)}</ol><p class="article-disclosure">${disclosure}${report.disclosure ? ' Last reviewed' : ' and was last reviewed'} ${updatedLabel || checkedLabel}.${brandStory ? '' : ' Individual source dates are noted above. Product status can change after that date; corrections are recorded when stronger evidence appears.'}</p></section>
         </div>
         <aside class="article-sidebar" aria-label="Article guide">
 ${hubLink}
-          <div class="article-sidebar-block"><strong>U.S. conclusion</strong><span class="journal-status status-${report.statusKey}">${report.statusLabel}</span><p>${report.sidebar}</p></div>
-          <div class="article-sidebar-block evidence-grade"><strong>Evidence level</strong><span>${report.evidenceGrade}</span><p>${report.evidenceNote}</p></div>
-          <nav class="article-toc" aria-label="On this page"><strong>On this page</strong>${toc}<a href="${sectionHref('status-language')}">Status definition</a><a href="${sectionHref('buyer-notes')}">Buyer notes</a><a href="${sectionHref('faq')}">FAQ</a><a href="${sectionHref('sources')}">Sources</a></nav>
-          <div class="article-sidebar-block"><strong>Found new evidence?</strong><p>Send an official statement, distributor notice, package photo, or dated shelf change for review.</p><a class="text-link" href="contact.html">Submit a correction &rarr;</a></div>
+          <div class="article-sidebar-block"><strong>${brandStory ? 'The four-piece lineup' : 'U.S. conclusion'}</strong><span class="journal-status status-${report.statusKey}">${report.statusLabel}</span><p>${report.sidebar}</p></div>
+          <div class="article-sidebar-block evidence-grade"><strong>${brandStory ? 'Image provenance' : 'Evidence level'}</strong><span>${report.evidenceGrade}</span><p>${report.evidenceNote}</p></div>
+          <nav class="article-toc" aria-label="On this page"><strong>On this page</strong>${toc}<a href="${sectionHref('status-language')}">${brandStory ? 'Image notes' : 'Status definition'}</a><a href="${sectionHref('buyer-notes')}">${brandStory ? 'Interest &amp; availability' : 'Buyer notes'}</a><a href="${sectionHref('faq')}">FAQ</a><a href="${sectionHref('sources')}">${brandStory ? 'About this story' : 'Sources'}</a></nav>
+          ${brandStory ? '<div class="article-sidebar-block"><strong>Which design is your favorite?</strong><p>Tell us which piece caught your eye and the size you would look for.</p><a class="text-link" href="contact.html">Share your favorite &rarr;</a></div>' : '<div class="article-sidebar-block"><strong>Found new evidence?</strong><p>Send an official statement, distributor notice, package photo, or dated shelf change for review.</p><a class="text-link" href="contact.html">Submit a correction &rarr;</a></div>'}
         </aside>
       </div>
-      <section class="article-related"><div class="container"><div class="section-head"><div><div class="section-kicker">Keep researching</div><div class="section-title">Related U.S. status reports</div></div><a class="text-link" href="blog.html">All journal reports &rarr;</a></div><div class="article-related-grid">${relatedReports(report)}</div></div></section>
+      <section class="article-related"><div class="container"><div class="section-head"><div><div class="section-kicker">${brandStory ? 'Keep exploring' : 'Keep researching'}</div><div class="section-title">${brandStory ? 'More from the journal' : 'Related U.S. status reports'}</div></div><a class="text-link" href="blog.html">All journal reports &rarr;</a></div><div class="article-related-grid">${relatedReports(report)}</div></div></section>
     </article>
   </main>
   <div id="site-footer"></div>

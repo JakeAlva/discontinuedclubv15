@@ -4,7 +4,8 @@ export const statuses = [
   ['rumor', 'Rumor watch'],
   ['launch', 'Launch watch'],
   ['current', 'Still available'],
-  ['format', 'Retired versions']
+  ['format', 'Retired versions'],
+  ['feature', 'Behind the brand']
 ];
 export const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 const normalize = (value) => String(value).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();

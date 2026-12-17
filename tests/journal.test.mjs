@@ -35,7 +35,10 @@ test('journal publishes every researched report as a substantial, indexable arti
     assert.doesNotMatch(html, /"about":\{"@type":"Product"/);
     assert.ok(html.includes(`<time datetime="${report.checkedDate || '2026-09-11'}">`));
     assert.ok(html.includes(`src="${report.image}"`), `${file} should use its one-can editorial image`);
-    if (report.imageWidth > report.imageHeight) {
+    if (report.kind === 'brand-story') {
+      assert.match(html, /class="apparel-overview"/);
+      assert.match(html, /class="apparel-gallery/);
+    } else if (report.imageWidth > report.imageHeight) {
       assert.match(html, /class="article-hero-media article-hero-media-wide"/);
       assert.ok(html.includes(`style="aspect-ratio: ${report.imageWidth} / ${report.imageHeight}"`));
     } else {

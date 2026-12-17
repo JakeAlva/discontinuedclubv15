@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, access } from 'node:fs/promises';
+import { readFile, access, readdir } from 'node:fs/promises';
 import { catalog, categories, directPriceCents, maxQuantity, priceLookupKey } from '../lib/store-catalog.mjs';
 import { bloomPopEnergyGuide, liquidDeathTeaEnergyGuide } from '../scripts/december-10-drink-guides.mjs';
 import { december10Update } from './helpers/current-inventory.mjs';
@@ -56,11 +56,15 @@ test('Carnage is described as caffeinated iced tea without changing its establis
 });
 
 test('two substantial December 10 guides remain in the journal and sitemap', async () => {
+  const blogFiles = (await readdir(new URL('dist/', root))).filter((file) => /^blog(?:-page-\d+)?\.html$/.test(file));
+  const blogPages = [];
+  for (const file of blogFiles) blogPages.push(await read(`dist/${file}`));
   for (const report of [bloomPopEnergyGuide, liquidDeathTeaEnergyGuide]) {
     assert.equal(report.publishDate, '2026-12-10');
     const body = report.sections.flatMap((section) => section.paragraphs).join(' ');
     assert.ok(body.replace(/<[^>]*>/g, '').split(/\s+/).length >= 600);
-    for (const file of ['dist/blog.html', 'dist/assets/journal-index.json', 'dist/sitemap-journal.xml']) {
+    assert.ok(blogPages.some((html) => html.includes(report.slug)), `${report.slug} remains discoverable in blog pagination`);
+    for (const file of ['dist/assets/journal-index.json', 'dist/sitemap-journal.xml']) {
       assert.ok((await read(file)).includes(report.slug), file);
     }
     const html = await read(`dist/journal/${report.slug}.html`);
