@@ -356,7 +356,7 @@ export const reports = [
         'A replacement suggestion cannot be treated as an exact substitute. Similar green, tropical, or floral products may occupy the same shelf position while using a different formula. Fans searching for the original should match both Curuba and Elderflower on the can.'
       ]}
     ],
-    shop: { heading: 'Looking for the discontinued Green Edition?', copy: 'Discontinued Club has a four-pack of full 12-fluid-ounce Curuba Elderflower cans with the exact U.S. package shown.', href: 'products/red-bull-green-edition-curuba-elderflower-4-pack-407203121847.html', cta: 'View the Curuba four-pack' },
+    shop: { heading: 'Looking for the discontinued Green Edition?', copy: 'Our four-pack of 12-fluid-ounce Curuba Elderflower cans is currently out of stock. You can request a restock notification; no return date is promised.', href: 'sold/red-bull-green-edition-curuba-elderflower-4-pack-407203121847.html', cta: 'View restock options' },
     faq: [
       { question: 'Is Red Bull Curuba Elderflower discontinued in the U.S.?', answer: 'Yes. It was named among the 2026 U.S. cuts and is absent from the current U.S. Editions lineup.' },
       { question: 'Is every Green Edition the same flavor?', answer: 'No. Red Bull can use Edition colors for different flavors across years and countries.' },

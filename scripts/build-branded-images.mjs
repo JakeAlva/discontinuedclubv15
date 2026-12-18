@@ -24,6 +24,9 @@ const selectedCatalog = catalog.filter((item) => (!onlyId || item.id === onlyId)
 // Storefront assets are branded. Merchant assets stay free of retailer overlays for Google Shopping.
 
 const bottomBrandedSources = new Set([
+  '407440498334.webp',
+  '407440482311.webp',
+  '407440361988.webp',
   '407422851171.webp',
   '407418246019.webp',
   '407418186033.webp',

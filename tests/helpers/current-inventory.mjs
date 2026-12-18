@@ -29,6 +29,7 @@ export const december9Snapshot = november24Update.activeSnapshot
 export const december10Update = JSON.parse(await read('ebay-inventory-update-2026-12-10.json'));
 export const december14Update = JSON.parse(await read('ebay-inventory-update-2026-12-14.json'));
 export const december16Update = JSON.parse(await read('ebay-inventory-update-2026-12-16.json'));
-export const currentSnapshot = december16Update.listings
-  .filter(([id]) => !december16Update.policyRemovedNotSold.includes(id))
+export const december18Update = JSON.parse(await read('ebay-inventory-update-2026-12-18.json'));
+export const currentSnapshot = december18Update.listings
+  .filter(([id]) => !december18Update.policyRemovedNotSold.includes(id))
   .map(([id, quantity, price]) => [id === december9Update.relisted.ebayItemId ? december9Update.relisted.websiteId : id, price, quantity]);

@@ -2,6 +2,7 @@ import { mkdir, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { reports } from './journal-data.mjs';
 import { catalog } from '../lib/store-catalog.mjs';
+import { soldItems, slugify } from './sold-data.mjs';
 import { generateJournalLibrary } from './generate-journal-library.mjs';
 
 const root = resolve(import.meta.dirname, '..');
@@ -14,6 +15,7 @@ const checkedLabelFor = (report) => new Intl.DateTimeFormat('en-US', {
 }).format(new Date(`${reportCheckedDate(report)}T00:00:00Z`));
 const productSlug = (item) => `${item.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}-${item.id}.html`;
 const currentProductHrefs = new Set(catalog.map((item) => `products/${productSlug(item)}`));
+const soldProductHrefs = new Set(soldItems.map((item) => `sold/${slugify(item.name)}-${item.id}.html`));
 
 function articleUrl(report) {
   return `https://discontinuedclub.com/journal/${report.slug}.html`;
@@ -93,7 +95,7 @@ function articleMarkup(report) {
     ? '<div class="article-hub-link"><strong>The complete research hub</strong><a href="discontinued-monster-energy-flavors.html">Discontinued Monster flavors: U.S. archive and timeline &rarr;</a></div>'
     : report.brand === 'Red Bull'
       ? '<div class="article-hub-link"><strong>Compare the Editions</strong><a href="discontinued-red-bull-flavors.html">Discontinued Red Bull flavors in the U.S. &rarr;</a></div>' : '';
-  const shop = report.shop && currentProductHrefs.has(report.shop.href)
+  const shop = report.shop && (currentProductHrefs.has(report.shop.href) || soldProductHrefs.has(report.shop.href))
     ? `<section class="article-shop-callout"><div><div class="section-kicker">Collector inventory</div><h2>${report.shop.heading}</h2><p>${report.shop.copy}</p></div><a class="btn btn-dark" href="${report.shop.href}">${report.shop.cta}</a></section>`
     : '<!-- No matching current store listing at publication. -->';
   const sections = report.sections.map((section) => {

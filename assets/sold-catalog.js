@@ -1,5 +1,19 @@
 window.DC_SOLD_CATALOG = [
   {
+    "id": "407203121847",
+    "category": "drinks",
+    "name": "Red Bull Green Edition Curuba Elderflower (4-Pack)",
+    "price": "$49.99",
+    "priceLabel": "Last listed price",
+    "brand": "Red Bull",
+    "detail": "Four 12 fl oz Curuba Elderflower energy drink cans. This four-pack sold on December 17, 2026 and is out of stock here. No restock date is confirmed.",
+    "soldOut": true,
+    "image": "407203121847.webp",
+    "slug": "red-bull-green-edition-curuba-elderflower-4-pack-407203121847",
+    "browsable": true,
+    "availableAgain": false
+  },
+  {
     "id": "407205665076",
     "category": "drinks",
     "name": "Monster Juice Strawberry Lemonade",

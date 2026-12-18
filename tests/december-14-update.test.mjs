@@ -18,8 +18,8 @@ test('December 14 reconciles all eBay rows and preserves site-only inventory and
   const sorted = (rows) => [...rows].sort(([a], [b]) => a.localeCompare(b));
   assert.deepEqual(sorted(december14Update.listings), sorted(december10Update.listings.filter(([id]) => id !== soldId)));
   assert.equal(storeConfig.directDiscountPercent, 3.5);
-  assert.equal(catalog.length, 83);
-  assert.equal(categories.all.count, 83);
+  assert.equal(catalog.length, 85);
+  assert.equal(categories.all.count, catalog.length);
   assert.equal(categories.drinks.count, 41);
   assert.equal(maxQuantity(findCatalogItem('bloom-pear-scare')), 10);
   assert.equal(directPriceCents(findCatalogItem('bloom-pear-scare')), 799);

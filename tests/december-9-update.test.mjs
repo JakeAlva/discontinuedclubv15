@@ -11,7 +11,7 @@ const read = (file) => readFile(new URL('../' + file, import.meta.url), 'utf8');
 const item = (id) => catalog.find((entry) => entry.id === id);
 
 test('December jerseys use the replacement fixed-price listing and existing direct discount', () => {
-  for (const [id, quantity] of [['407422851171', 1], ['407418246019', 1], ['407418186033', 2]]) {
+  for (const [id, quantity] of [['407422851171', 1], ['407418246019', 1], ['407418186033', 1]]) {
     assert.equal(maxQuantity(item(id)), quantity);
     assert.equal(directPriceCents(item(id)), 6754);
     assert.equal(priceLookupKey(item(id)), `dc_${id}_direct`);

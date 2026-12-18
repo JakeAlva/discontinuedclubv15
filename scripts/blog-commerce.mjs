@@ -14,7 +14,7 @@ export const articleProducts = {
   '/journal/is-celsius-raspberry-acai-green-tea-discontinued.html': { heading: 'Other fruit-flavored energy drinks', note: 'These alternatives are not Celsius or green tea.', ids: ['407332173468', '407205333909', 'bloom-pear-scare'] },
   '/journal/starry-cranberry-blizz-zero-sugar-return-2026.html': { heading: 'Cranberry Blizz from our shelves', ids: ['406795510403'] },
   '/journal/is-alani-lime-slush-coming-back-return-rumor.html': { heading: 'Alani Nu from our shelves', ids: ['407347352383', '407329572793', '407332173468'] },
-  '/discontinued-red-bull-flavors.html': { heading: 'Red Bull Editions from our shelves', ids: ['407207373104', '407203121847'] },
+  '/discontinued-red-bull-flavors.html': { heading: 'Red Bull Editions from our shelves', ids: ['407207373104', '407320767912'] },
   '/journal/bloom-pear-scare-in-stock-website-exclusive.html': { heading: 'Pear Scare from our shelves', ids: ['bloom-pear-scare'] },
   '/journal/seasonal-energy-drink-gift-guide-single-cans.html': { heading: 'Choose a single can', ids: ['407343435479', 'bloom-pear-scare', '407332173468'] },
   '/journal/fanatics-columbus-stadium-series-montour-matthews-jerseys-guide.html': { heading: 'Current hockey jerseys', ids: ['407418186033', '407418246019'] }

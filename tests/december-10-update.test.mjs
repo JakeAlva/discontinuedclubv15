@@ -21,7 +21,7 @@ test('December 10 audit preserves site exclusives and updates only verified inve
   assert.ok(item('406738017949').websiteOnly);
   assert.equal(item('407329572793').ebayItemId, '407413063604');
   assert.equal(categories.all.count, catalog.length);
-  assert.equal(categories.apparel.count, 17);
+  assert.equal(categories.apparel.count, catalog.filter((entry) => entry.category === 'apparel').length);
 });
 
 test('both Bergeron jerseys retain the direct discount and uniform original-photo assets', async () => {
