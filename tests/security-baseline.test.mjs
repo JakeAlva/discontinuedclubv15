@@ -14,6 +14,12 @@ test('production responses carry a restrictive browser security baseline', () =>
   assert.match(netlify, /object-src 'none'/);
 });
 
+test('account security headers cover extensionless and HTML page URLs', () => {
+  assert.ok(netlify.includes('for = "/account*"'));
+  assert.ok(netlify.includes('for = "/orders-admin*"'));
+  assert.equal(netlify.split('Cache-Control = "private, no-store"').length - 1, 2);
+});
+
 test('checkout remains authoritative for price, inventory, and promotion behavior', () => {
   assert.match(checkout, /price\.unit_amount !== directPriceCents\(item\)/);
   assert.match(checkout, /availableStripeQuantity\(maxQuantity\(item\), price\.product\)/);

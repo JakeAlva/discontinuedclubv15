@@ -16,6 +16,7 @@
     "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
+    "@clerk/backend": "3.41.0",
     "@netlify/blobs": "^11.1.9",
     "fast-xml-parser": "^5.11.1",
     "sharp": "^0.35.4",

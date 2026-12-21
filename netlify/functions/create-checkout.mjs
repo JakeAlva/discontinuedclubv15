@@ -136,7 +136,7 @@ export default async (request, context) => {
       phone_number_collection: { enabled: true },
       allow_promotion_codes: false,
       expires_at: Math.floor(Date.now() / 1000) + (31 * 60),
-      metadata: { source: 'discontinuedclub.com', listing_ids: listingIds, shipping_tier: shippingTier, ...attribution },
+      metadata: { source: 'discontinuedclub.com', listing_ids: listingIds, shipping_tier: shippingTier, dc_orders_version: '1', ...attribution },
       payment_intent_data: { metadata: { source: 'discontinuedclub.com', listing_ids: listingIds, shipping_tier: shippingTier } },
       custom_text: { shipping_address: { message: `Shipping is weight-based below a ${shippingThresholdLabel} item subtotal. ${shippingThresholdLabel}+ ships free, before tax. Change quantities in the website cart to recalculate shipping. Orders before 12 PM Central are prepared for same-day drop-off whenever possible.` } }
     };

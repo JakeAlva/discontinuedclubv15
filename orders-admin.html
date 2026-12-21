@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Orders Awaiting Shipment | Discontinued Club</title>
+  <link rel="stylesheet" href="/assets/style.css?v=accounts-1">
+  <link rel="stylesheet" href="/assets/orders.css?v=accounts-1">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="orders-page container">
+    <div class="orders-heading"><div><div class="eyebrow">Discontinued Club / Private</div><h1>Paid orders</h1></div></div>
+    <form id="orders-login" class="orders-login"><label for="orders-key">Administrator key</label><input id="orders-key" type="password" autocomplete="off" required><button class="btn btn-dark" type="submit">Unlock orders</button></form>
+    <p id="orders-status" role="status"></p>
+    <section id="orders-dashboard" hidden>
+      <div class="orders-toolbar"><nav class="orders-actions" aria-label="Administration"><a href="/review-admin.html">Reviews</a><a href="/funnel-admin.html">Shopping funnel</a></nav><div class="orders-actions"><button class="btn btn-dark" type="button" id="orders-sync">Refresh from Stripe</button><button class="btn btn-light" type="button" id="orders-lock">Lock</button></div></div>
+      <div class="order-counts" id="order-counts"></div>
+      <div class="orders-toolbar"><label for="orders-filter">Shipping status <select id="orders-filter"><option value="awaiting_shipment">Awaiting shipment</option><option value="unconfirmed">Older orders: status unconfirmed</option><option value="shipped">Shipped</option><option value="on_hold">On hold</option><option value="payment_review">Refunds / payment review</option><option value="all">All orders</option></select></label></div>
+      <p class="orders-muted">Older orders are not assumed to be unshipped. Saving a shipping update does not send an email.</p>
+      <div id="admin-orders"></div>
+      <button type="button" class="btn btn-light" id="orders-more" hidden>Load more orders</button>
+    </section>
+    <noscript><p>JavaScript is required to view private orders.</p></noscript>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/assets/catalog.js?v=accounts-1"></script>
+  <script src="/assets/sold-catalog.js?v=accounts-1"></script>
+  <script src="/assets/app.js?v=accounts-1"></script>
+  <script type="module" src="/assets/orders-admin.mjs?v=accounts-1"></script>
+</body>
+</html>

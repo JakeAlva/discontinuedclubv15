@@ -23,6 +23,7 @@
       copy.textContent = 'Payment received. Expected shipment: ' + data.preorderShipLabel + ', subject to the incoming delivery. This is the ship date, not the delivery date. We will contact you if it changes. To cancel before shipment, email jacob@discontinuedclub.com.';
     }
     confirmation.hidden = false;
+    document.querySelector('[data-account-invitation]').hidden = false;
     confirmation.innerHTML = '<span>Order reference</span><strong>' + data.orderReference + '</strong><span>Total paid</span><strong>' + new Intl.NumberFormat('en-US', { style: 'currency', currency: data.currency || 'USD' }).format(data.amountTotal / 100) + '</strong>';
   } catch (error) {
     title.textContent = 'Payment confirmation is still loading.';

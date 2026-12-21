@@ -20,7 +20,7 @@ const rootFiles = await readdir(root, { withFileTypes: true });
 const faviconMarkup = '  <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">\n  <link rel="apple-touch-icon" href="/assets/images/logo-mark-clean.png">';
 // New catalog or journal data must not reuse yesterday's browser-cached assets.
 const versionHash = createHash('sha256');
-for (const asset of ['style.css', 'catalog.js', 'sold-catalog.js', 'app.js', 'journal-library.mjs', 'journal-index.json', 'reviews.css', 'reviews.mjs', 'review-form.mjs', 'review-admin.mjs', 'funnel.mjs', 'funnel-admin.mjs']) {
+for (const asset of ['style.css', 'catalog.js', 'sold-catalog.js', 'app.js', 'journal-library.mjs', 'journal-index.json', 'reviews.css', 'reviews.mjs', 'review-form.mjs', 'review-admin.mjs', 'funnel.mjs', 'funnel-admin.mjs', 'orders.css', 'account.mjs', 'orders-admin.mjs', 'order-view.mjs', 'checkout-success.js']) {
   versionHash.update(asset).update('\0').update(await readFile(resolve(root, 'assets', asset)));
 }
 const assetVersion = versionHash.digest('hex').slice(0, 12);
@@ -122,6 +122,8 @@ async function injectFavicon(directory) {
       .replace(/assets\/app\.js\?v=[^"']+/g, `assets/app.js?v=${assetVersion}`)
       .replace(/assets\/(reviews\.css|reviews\.mjs|review-form\.mjs|review-admin\.mjs)\?v=[^"']+/g, (_, asset) => `assets/${asset}?v=${assetVersion}`)
       .replace(/assets\/(funnel-admin\.mjs)\?v=[^"']+/g, (_, asset) => `assets/${asset}?v=${assetVersion}`)
+      .replace(/assets\/(orders\.css|account\.mjs|orders-admin\.mjs)\?v=[^"']+/g, (_, asset) => `assets/${asset}?v=${assetVersion}`)
+      .replace(/assets\/checkout-success\.js(?:\?v=[^"']+)?/g, `assets/checkout-success.js?v=${assetVersion}`)
       .replace(/assets\/journal-library\.mjs\?v=[^"']+/g, `assets/journal-library.mjs?v=${assetVersion}`)
       .replace(/assets\/journal-index\.json\?v=[^"']+/g, `assets/journal-index.json?v=${assetVersion}`);
     if (!html.includes('rel="icon"')) html = html.replace('</head>', `${faviconMarkup}\n</head>`);
@@ -130,6 +132,10 @@ async function injectFavicon(directory) {
 }
 
 await injectFavicon(output);
+for (const name of ['account.mjs', 'orders-admin.mjs']) {
+  const file = resolve(output, 'assets', name);
+  await writeFile(file, (await readFile(file, 'utf8')).replace("'./order-view.mjs'", `'./order-view.mjs?v=${assetVersion}'`));
+}
 const appPath = resolve(output, 'assets/app.js');
 await writeFile(appPath, (await readFile(appPath, 'utf8')).replace("import('/assets/funnel.mjs')", `import('/assets/funnel.mjs?v=${assetVersion}')`));
 

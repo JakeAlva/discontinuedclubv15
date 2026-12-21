@@ -74,7 +74,7 @@
       '      </div>'
     ].join('') : '';
     const headerShop = directCheckoutEnabled
-      ? '      <a class="btn btn-dark header-shop" href="out-now.html">Shop direct</a>'
+      ? '      <a class="btn btn-dark header-shop" href="account.html">My orders</a>'
       : '      <a class="btn btn-dark header-shop" href="' + EBAY_STORE + '" target="_blank" rel="noopener">Shop on eBay</a>';
     const mobileCheckout = directCheckoutEnabled
       ? '<a class="btn btn-acid" href="out-now.html">Shop direct</a><a class="btn btn-light" href="' + EBAY_STORE + '" target="_blank" rel="noopener">Visit our eBay store</a><div class="mobile-note">Buy direct for the lowest price or use the matching eBay listing when you prefer eBay checkout and buyer protection.</div>'
@@ -123,7 +123,7 @@
       '<div class="mobile-overlay" id="mobile-overlay"></div>',
       '<aside class="mobile-drawer" id="mobile-drawer" aria-hidden="true">',
       '  <div class="mobile-drawer-top"><a class="mobile-logo" href="index.html"><img src="assets/images/logo-mark-clean.png" alt=""><span class="logo-type"><strong>Discontinued</strong><small>Club</small></span></a><button class="mobile-close" id="mobile-close" type="button" aria-label="Close menu">&times;</button></div>',
-      '  <nav class="mobile-links" aria-label="Mobile navigation">' + navMarkup() + '<a href="contact.html">Contact</a></nav>',
+      '  <nav class="mobile-links" aria-label="Mobile navigation">' + navMarkup() + '<a href="account.html">My orders</a><a href="contact.html">Contact</a></nav>',
       '  <div class="mobile-drawer-bottom">' + mobileCheckout + '</div>',
       '</aside>',
       cartDrawer
@@ -141,7 +141,7 @@
       '      <div class="footer-brand"><a class="footer-logo" href="index.html"><img src="assets/images/logo-mark-clean.png" alt=""><span class="logo-type"><strong>Discontinued</strong><small>Club</small></span></a><p>A focused resale store for rare drinks, discontinued goods, sports gear, collectibles, and everyday products that are getting harder to find.</p></div>',
       '      <div class="footer-column"><strong>Shop</strong><a href="out-now.html">All listings</a><a href="out-now.html?category=drinks">Rare drinks</a><a href="out-now.html?category=apparel">Sports & apparel</a><a href="out-now.html?category=kids-shoes">Designer kids&#39; shoes</a></div>',
       '      <div class="footer-column"><strong>Discover</strong><a href="blog.html">Discontinued journal</a><a href="discontinued-energy-drink-flavors-2026.html">2026 flavor index</a></div>',
-      '      <div class="footer-column"><strong>Discontinued Club</strong><a href="about.html">About</a><a href="reviews.html">Customer reviews</a><a href="contact.html">Contact</a><a href="' + EBAY_STORE + '" target="_blank" rel="noopener">eBay profile</a></div>',
+      '      <div class="footer-column"><strong>Discontinued Club</strong><a href="about.html">About</a><a href="account.html">My orders</a><a href="reviews.html">Customer reviews</a><a href="contact.html">Contact</a><a href="' + EBAY_STORE + '" target="_blank" rel="noopener">eBay profile</a></div>',
       '      <div class="footer-column"><strong>Policies</strong><a href="shipping-returns.html">Shipping & returns</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>',
       '    </div>',
       '    <div class="footer-bottom"><span>&copy; 2026 Discontinued Club</span><span>' + checkoutCopy + '</span></div>',

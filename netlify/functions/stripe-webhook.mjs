@@ -5,6 +5,7 @@ import { funnelService } from '../../lib/funnel-runtime.mjs';
 import { findCatalogItem } from '../../lib/store-catalog.mjs';
 import { preorderInventory } from '../../lib/preorder-runtime.mjs';
 import { findPreorderSettlementItem } from '../../lib/preorder-history.mjs';
+import { capturePaidOrder } from '../../lib/order-runtime.mjs';
 
 const ebayConfigured = () => ['EBAY_CLIENT_ID', 'EBAY_CLIENT_SECRET', 'EBAY_REFRESH_TOKEN']
   .every((name) => Boolean(process.env[name]));
@@ -125,6 +126,13 @@ export default async (request, context) => {
       } catch (error) {
         console.error('Paid order inventory update failed', session.id, error.message);
         return new Response('Inventory update failed', { status: 500 });
+      }
+      if (session.livemode === true && session.payment_status === 'paid') {
+        try { await capturePaidOrder(stripe, context, session.id); }
+        catch {
+          console.error('Paid order storage unavailable; retry required');
+          return new Response('Order storage retry required', { status: 500 });
+        }
       }
       if (session.livemode === true && session.payment_status === 'paid' && session.metadata.dc_journey) {
         try { await funnelService(context).purchase(session); }

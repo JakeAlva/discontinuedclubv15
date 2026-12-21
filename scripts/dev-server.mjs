@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { loadEnvFile } from 'node:process';
 
 try {
-  if (process.env.REVIEW_PREVIEW !== '1' && process.env.FUNNEL_PREVIEW !== '1') loadEnvFile('.env');
+  if (process.env.REVIEW_PREVIEW !== '1' && process.env.FUNNEL_PREVIEW !== '1' && process.env.ORDER_PREVIEW !== '1') loadEnvFile('.env');
 } catch (error) {
   if (error?.code !== 'ENOENT') throw error;
 }
@@ -16,6 +16,9 @@ const port = Number(process.env.PORT || 4173);
 process.env.PUBLIC_SITE_URL = process.env.LOCAL_SITE_URL || `http://${host}:${port}`;
 
 const functions = new Map([
+  ['/.netlify/functions/account-config', '../netlify/functions/account-config.mjs'],
+  ['/.netlify/functions/customer-orders', '../netlify/functions/customer-orders.mjs'],
+  ['/.netlify/functions/order-admin', '../netlify/functions/order-admin.mjs'],
   ['/.netlify/functions/inventory', '../netlify/functions/inventory.mjs'],
   ['/.netlify/functions/create-checkout', '../netlify/functions/create-checkout.mjs'],
   ['/.netlify/functions/checkout-status', '../netlify/functions/checkout-status.mjs'],
@@ -35,6 +38,10 @@ const previewRoutes = new Map(reviewPreview ? [
   ['/.netlify/functions/review-admin', reviewPreview.handlers.admin]
 ] : []);
 const funnelPreview = process.env.FUNNEL_PREVIEW === '1' ? await (await import('./funnel-preview.mjs')).startFunnelPreview(process.env.PUBLIC_SITE_URL) : null;
+if (process.env.ORDER_PREVIEW === '1') {
+  const orderRoutes = await (await import('./order-preview.mjs')).startOrderPreview(process.env.PUBLIC_SITE_URL);
+  for (const [path, handler] of orderRoutes) { previewRoutes.set(path, handler); functions.set(path, '../scripts/order-preview.mjs'); }
+}
 if (funnelPreview) {
   previewRoutes.set('/.netlify/functions/funnel-event', funnelPreview.collect);
   previewRoutes.set('/.netlify/functions/funnel-report', funnelPreview.report);
@@ -127,12 +134,12 @@ async function serveFile(pathname, response) {
 
 const server = createServer(async (request, response) => {
   const pathname = new URL(request.url, process.env.PUBLIC_SITE_URL).pathname;
-  if ((reviewPreview || funnelPreview) && pathname === '/.netlify/functions/inventory') {
+  if ((reviewPreview || funnelPreview || process.env.ORDER_PREVIEW === '1') && pathname === '/.netlify/functions/inventory') {
     const { catalog } = await import('../lib/store-catalog.mjs');
     return send(response, 200, JSON.stringify({ inventory: catalog.map((item) => ({ id: item.id, quantity: item.maxQuantity || 1 })) }), { 'Content-Type': 'application/json' });
   }
-  if ((reviewPreview || funnelPreview) && ['/.netlify/functions/create-checkout', '/.netlify/functions/checkout-status', '/.netlify/functions/stripe-webhook'].includes(pathname)) {
-    return send(response, 503, JSON.stringify({ error: 'Payments are disabled in review preview.' }), { 'Content-Type': 'application/json' });
+  if ((reviewPreview || funnelPreview || process.env.ORDER_PREVIEW === '1') && ['/.netlify/functions/create-checkout', '/.netlify/functions/checkout-status', '/.netlify/functions/stripe-webhook'].includes(pathname)) {
+    return send(response, 503, JSON.stringify({ error: 'Payments are disabled in this preview.' }), { 'Content-Type': 'application/json' });
   }
   const modulePath = functions.get(pathname);
   if (modulePath) return runFunction(modulePath, request, response);
@@ -141,7 +148,7 @@ const server = createServer(async (request, response) => {
 
 server.listen(port, host, () => {
   console.log(`Discontinued Club storefront running at ${process.env.PUBLIC_SITE_URL}`);
-  console.log(reviewPreview ? 'Review preview: isolated local storage; Stripe and email are disabled.' : 'Checkout uses the configured local environment.');
+  console.log(reviewPreview || process.env.ORDER_PREVIEW === '1' ? 'Isolated preview; Stripe and email are disabled.' : 'Checkout uses the configured local environment.');
 });
 
 async function stop() {
