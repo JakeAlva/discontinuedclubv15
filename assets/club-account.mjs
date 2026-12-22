@@ -143,6 +143,6 @@ $('club-checkout').addEventListener('click', async () => {
   } catch (error) { if (current === epoch) { $('club-checkout-status').textContent = error.message; await refreshClub(); } }
   finally { if (current === epoch) { checkoutBusy = false; $('club-checkout').disabled = !quoteReady || !readMemberCart().length || Boolean(membership?.pending && $('club-use-reward').checked); } }
 });
-window.addEventListener('storage', (event) => { if (event.key === 'dc_direct_cart_v1') refreshClub(); });
+window.addEventListener('storage', (event) => { if ((!event.storageArea || event.storageArea === localStorage) && (event.key === 'dc_direct_cart_v1' || event.key === null)) refreshClub(); });
 window.addEventListener('dc:cart-updated', () => { if (JSON.stringify(readMemberCart()) !== lastCart) refreshClub(); });
 window.addEventListener('pagehide', resetClub);

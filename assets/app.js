@@ -388,6 +388,7 @@
     }).filter(Boolean);
     if (changed) {
       try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (error) { /* Storage can be disabled. */ }
+      window.dispatchEvent(new Event('dc:cart-updated'));
       const message = document.querySelector('[data-checkout-message]');
       if (message) message.textContent = 'Stock changed. Your cart has been updated; please review it before checkout.';
     }
@@ -534,6 +535,13 @@
     renderCart();
     window.dispatchEvent(new Event('dc:cart-updated'));
   }
+
+  window.addEventListener('storage', function (event) {
+    if (event.storageArea && event.storageArea !== localStorage) return;
+    if (event.key !== CART_KEY && event.key !== null) return;
+    cart = loadCart();
+    renderCart();
+  });
 
   function getCartDetails() {
     return cart.map(function (line) {

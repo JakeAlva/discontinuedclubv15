@@ -121,6 +121,7 @@ async function storefront(initialCart = []) {
   await window.testInventory.refreshInventory();
   return { ...window.testInventory, label, badge, feedback, button, listeners, intervals, document,
     shippingNote, quantityOutput, selectAnother: () => quantityListeners.get('increase')(),
+    setStored: (value) => { stored = JSON.stringify(value); }, getStored: () => stored,
     setStock: (value) => { responseStock = value; }, setFailed: (value) => { failed = value; }
   };
 }
@@ -224,4 +225,36 @@ test('inventory reconciliation clears shipping progress when the cart becomes em
   await site.refreshInventory();
   assert.equal(site.shippingNote.hidden, true);
   assert.equal(site.shippingNote.textContent, '');
+});
+
+test('cart additions and removals in another tab update local cart state without writing back', async () => {
+  const site = await storefront();
+  site.setStored([{ id: item.id, quantity: 2 }]);
+  const before = site.getStored();
+  site.listeners.get('storage')({ key: 'dc_direct_cart_v1' });
+  assert.equal(site.getCart()[0].quantity, 2);
+  assert.equal(site.label.textContent, 'Add another');
+  assert.equal(site.shippingNote.hidden, false);
+  assert.equal(site.getStored(), before);
+  site.changeCartQuantity(item.id, 1);
+  assert.equal(JSON.parse(site.getStored())[0].quantity, 3);
+  site.setStored([]);
+  site.listeners.get('storage')({ key: null });
+  assert.equal(site.getCart().length, 0);
+  assert.equal(site.shippingNote.hidden, true);
+  assert.equal(site.label.textContent, 'Add to cart');
+});
+
+test('cart synchronization ignores unrelated storage and inventory changes notify member totals', async () => {
+  const site = await storefront([{ id: item.id, quantity: 1 }]);
+  site.setStored([]);
+  site.listeners.get('storage')({ key: 'another_key' });
+  site.listeners.get('storage')({ key: 'dc_direct_cart_v1', storageArea: {} });
+  assert.equal(site.getCart().length, 1);
+  let notifications = 0;
+  site.listeners.set('dc:cart-updated', () => { notifications++; });
+  site.setStock(0);
+  await site.refreshInventory();
+  assert.equal(notifications, 1);
+  assert.equal(site.getCart().length, 0);
 });
