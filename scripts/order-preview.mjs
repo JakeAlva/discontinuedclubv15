@@ -1,5 +1,8 @@
 import { createOrderService, OrderError } from '../lib/orders.mjs';
 import { createOrderHandlers, orderJson } from '../lib/order-http.mjs';
+import { createClubService } from '../lib/club.mjs';
+import { createClubHandlers } from '../lib/club-http.mjs';
+import { clubCart } from '../lib/club-runtime.mjs';
 
 // Local-only fixtures. This module is not copied to dist or imported by Functions.
 export async function startOrderPreview(origin) {
@@ -16,6 +19,12 @@ export async function startOrderPreview(origin) {
     async *list({ prefix }) { yield { blobs: [...records.keys()].filter((key) => key.startsWith(prefix)).map((key) => ({ key })) }; }
   };
   const service = createOrderService({ store });
+  const previewIdentity = async (request) => {
+    const token = request.headers.get('authorization');
+    if (!['Bearer local-preview-session', 'Bearer local-new-member'].includes(token)) throw new OrderError('Sign in to the preview.', 401);
+    return { email: token.endsWith('new-member') ? 'new-member@example.test' : 'sample-buyer@example.test' };
+  };
+  const club = createClubService({ store, stripe: {}, getOrders: async (email) => (await service.list({ email })).orders });
   const created = Math.floor(Date.now() / 1000) - 86400;
   for (let i = 0; i < 3; i++) {
     await service.save({
@@ -31,10 +40,8 @@ export async function startOrderPreview(origin) {
   }
   const handlers = createOrderHandlers({
     service: () => service, origins: [origin], adminKey: () => 'local-preview-orders-admin-not-secret',
-    authenticate: async (request) => {
-      if (request.headers.get('authorization') !== 'Bearer local-preview-session') throw new OrderError('Sign in to the preview.', 401);
-      return { email: 'sample-buyer@example.test' };
-    },
+    authenticate: previewIdentity,
+    members: club.members,
     sync: async () => ({ imported: 3, after: null }),
     verifyPayment: async (order) => ({ paymentStatus: order.paymentStatus, refunded: order.refunded })
   });
@@ -46,6 +53,7 @@ export async function startOrderPreview(origin) {
     }],
     ['/.netlify/functions/order-admin', handlers.admin],
     ['/.netlify/functions/customer-orders', handlers.customer],
+    ['/.netlify/functions/club', createClubHandlers({ service: club, origins: [origin], authenticate: previewIdentity, cart: clubCart })],
     ['/.netlify/functions/account-config', () => orderJson({ enabled: true, publishableKey: 'local-preview-not-a-real-key', frontendOrigin: origin })],
     ['/npm/@clerk/ui@1/dist/ui.browser.js', () => js('window.__internal_ClerkUICtor = {};')],
     ['/npm/@clerk/clerk-js@6/dist/clerk.browser.js', () => js(`
@@ -62,7 +70,9 @@ export async function startOrderPreview(origin) {
         mountSignIn(host) {
           const button = document.createElement('button'); button.className = 'btn btn-dark'; button.textContent = 'Preview sign-in';
           button.onclick = () => { this.session = { id: 'local-preview', getToken: async () => 'local-preview-session' }; listeners.forEach((callback) => callback()); };
-          host.replaceChildren(button);
+          const first = document.createElement('button'); first.className = 'btn btn-light'; first.textContent = 'Preview new member';
+          first.onclick = () => { this.session = { id: 'local-new-member', getToken: async () => 'local-new-member' }; listeners.forEach((callback) => callback()); };
+          host.replaceChildren(button, first);
         },
         mountSignUp(host) { this.mountSignIn(host); },
         unmountSignIn(host) { host.replaceChildren(); },

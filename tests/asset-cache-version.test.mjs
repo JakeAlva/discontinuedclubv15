@@ -4,7 +4,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 
 const read = (file) => readFile(new URL(`../${file}`, import.meta.url));
-const assets = ['style.css', 'catalog.js', 'sold-catalog.js', 'app.js', 'journal-library.mjs', 'journal-index.json', 'reviews.css', 'reviews.mjs', 'review-form.mjs', 'review-admin.mjs', 'funnel.mjs', 'funnel-admin.mjs', 'orders.css', 'account.mjs', 'orders-admin.mjs', 'order-view.mjs', 'checkout-success.js'];
+const assets = ['style.css', 'catalog.js', 'sold-catalog.js', 'app.js', 'journal-library.mjs', 'journal-index.json', 'reviews.css', 'reviews.mjs', 'review-form.mjs', 'review-admin.mjs', 'funnel.mjs', 'funnel-admin.mjs', 'orders.css', 'account.mjs', 'orders-admin.mjs', 'order-view.mjs', 'checkout-success.js', 'club.css', 'club-account.mjs', 'club-invite.mjs'];
 
 test('every published HTML page uses a content-based version for shared assets', async () => {
   const hash = createHash('sha256');

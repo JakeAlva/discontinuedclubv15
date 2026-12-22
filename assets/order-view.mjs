@@ -24,7 +24,7 @@ export function renderOrder(order, { admin = false } = {}) {
   }
   row.append(items);
   const totals = node('div', undefined, 'order-totals');
-  for (const [title, amount] of [['Items', order.subtotal], ['Shipping', order.shippingTotal], ['Tax', order.taxTotal], ['Total paid', order.total], ...(order.refunded ? [['Refunded', order.refunded]] : [])]) {
+  for (const [title, amount] of [['Items', order.subtotal], ...(order.discountTotal ? [['Club discount', -order.discountTotal]] : []), ['Shipping', order.shippingTotal], ['Tax', order.taxTotal], ['Total paid', order.total], ...(order.refunded ? [['Refunded', order.refunded]] : [])]) {
     const entry = node('div', title); entry.append(node('strong', money(amount, order.currency))); totals.append(entry);
   }
   row.append(totals);

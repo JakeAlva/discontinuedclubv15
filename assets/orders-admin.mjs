@@ -14,6 +14,8 @@ function lock() {
   dashboard.hidden = true; login.hidden = false;
   document.querySelector('#orders-key').value = '';
   status.textContent = ''; document.querySelector('#order-counts').replaceChildren();
+  document.querySelector('#club-members-list').replaceChildren(); document.querySelector('#club-members-status').textContent = '';
+  document.querySelector('#club-members-panel').hidden = true; document.querySelector('#club-members-toggle').setAttribute('aria-expanded', 'false');
 }
 
 async function api(input) {
@@ -117,3 +119,25 @@ syncButton.addEventListener('click', () => action(async () => {
 }));
 window.addEventListener('pagehide', lock);
 window.addEventListener('pageshow', (event) => { if (event.persisted) lock(); });
+
+document.querySelector('#club-members-toggle').addEventListener('click', () => action(async () => {
+  const panel = document.querySelector('#club-members-panel'); panel.hidden = !panel.hidden;
+  document.querySelector('#club-members-toggle').setAttribute('aria-expanded', String(!panel.hidden));
+  if (panel.hidden) return;
+  const current = epoch; document.querySelector('#club-members-status').textContent = 'Loading members...';
+  const { members } = await api({ action: 'club-members' }); if (current !== epoch) return;
+  document.querySelector('#club-members-status').textContent = `${members.length} members; ${members.filter((member) => member.marketing).length} opted in to Club emails.`;
+  const table = node('table'), head = node('thead'), header = node('tr');
+  for (const label of ['Email', 'Club emails', 'Preference updated']) header.append(node('th', label));
+  head.append(header); table.append(head); const body = node('tbody');
+  for (const member of members) { const row = node('tr'); row.append(node('td', member.email), node('td', member.marketing ? 'Opted in' : 'Not subscribed'), node('td', member.consentAt ? new Date(member.consentAt).toLocaleDateString('en-US', { timeZone: 'America/Chicago' }) : '-')); body.append(row); }
+  table.append(body); document.querySelector('#club-members-list').replaceChildren(table);
+}));
+document.querySelector('#club-members-export').addEventListener('click', () => action(async () => {
+  const current = epoch; const { members } = await api({ action: 'club-members' }); if (current !== epoch) return;
+  const cell = (value) => '"' + String(value || '').replace(/^[=+@-]/, "'$&").replace(/"/g, '""') + '"';
+  const rows = [['Email', 'Opted in at'], ...members.filter((member) => member.marketing).map((member) => [member.email, member.consentAt])];
+  const url = URL.createObjectURL(new Blob([rows.map((row) => row.map(cell).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+  const link = node('a'); link.href = url; link.download = 'discontinued-club-opted-in-members.csv'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+  document.querySelector('#club-members-status').textContent = `Exported ${rows.length - 1} opted-in members. No emails sent.`;
+}));

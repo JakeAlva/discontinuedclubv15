@@ -20,7 +20,7 @@ const rootFiles = await readdir(root, { withFileTypes: true });
 const faviconMarkup = '  <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">\n  <link rel="apple-touch-icon" href="/assets/images/logo-mark-clean.png">';
 // New catalog or journal data must not reuse yesterday's browser-cached assets.
 const versionHash = createHash('sha256');
-for (const asset of ['style.css', 'catalog.js', 'sold-catalog.js', 'app.js', 'journal-library.mjs', 'journal-index.json', 'reviews.css', 'reviews.mjs', 'review-form.mjs', 'review-admin.mjs', 'funnel.mjs', 'funnel-admin.mjs', 'orders.css', 'account.mjs', 'orders-admin.mjs', 'order-view.mjs', 'checkout-success.js']) {
+for (const asset of ['style.css', 'catalog.js', 'sold-catalog.js', 'app.js', 'journal-library.mjs', 'journal-index.json', 'reviews.css', 'reviews.mjs', 'review-form.mjs', 'review-admin.mjs', 'funnel.mjs', 'funnel-admin.mjs', 'orders.css', 'account.mjs', 'orders-admin.mjs', 'order-view.mjs', 'checkout-success.js', 'club.css', 'club-account.mjs', 'club-invite.mjs']) {
   versionHash.update(asset).update('\0').update(await readFile(resolve(root, 'assets', asset)));
 }
 const assetVersion = versionHash.digest('hex').slice(0, 12);
@@ -116,10 +116,11 @@ async function injectFavicon(directory) {
       html = html.replace(/<script src="assets\/app\.js/, `<script src="assets/sold-catalog.js?v=${assetVersion}"></script>\n  <script src="assets/app.js`);
     }
     html = html
-      .replace(/assets\/style\.css\?v=[^"']+/g, `assets/style.css?v=${assetVersion}`)
-      .replace(/assets\/catalog\.js\?v=[^"']+/g, `assets/catalog.js?v=${assetVersion}`)
+      .replace(/assets\/style\.css(?:\?v=[^"']+)?/g, `assets/style.css?v=${assetVersion}`)
+      .replace(/assets\/catalog\.js(?:\?v=[^"']+)?/g, `assets/catalog.js?v=${assetVersion}`)
       .replace(/assets\/sold-catalog\.js\?v=[^"']+/g, `assets/sold-catalog.js?v=${assetVersion}`)
-      .replace(/assets\/app\.js\?v=[^"']+/g, `assets/app.js?v=${assetVersion}`)
+      .replace(/assets\/app\.js(?:\?v=[^"']+)?/g, `assets/app.js?v=${assetVersion}`)
+      .replace(/assets\/club\.css(?:\?v=[^"']+)?/g, `assets/club.css?v=${assetVersion}`)
       .replace(/assets\/(reviews\.css|reviews\.mjs|review-form\.mjs|review-admin\.mjs)\?v=[^"']+/g, (_, asset) => `assets/${asset}?v=${assetVersion}`)
       .replace(/assets\/(funnel-admin\.mjs)\?v=[^"']+/g, (_, asset) => `assets/${asset}?v=${assetVersion}`)
       .replace(/assets\/(orders\.css|account\.mjs|orders-admin\.mjs)\?v=[^"']+/g, (_, asset) => `assets/${asset}?v=${assetVersion}`)
@@ -132,11 +133,11 @@ async function injectFavicon(directory) {
 }
 
 await injectFavicon(output);
-for (const name of ['account.mjs', 'orders-admin.mjs']) {
+for (const name of ['account.mjs', 'orders-admin.mjs', 'club-account.mjs']) {
   const file = resolve(output, 'assets', name);
-  await writeFile(file, (await readFile(file, 'utf8')).replace("'./order-view.mjs'", `'./order-view.mjs?v=${assetVersion}'`));
+  await writeFile(file, (await readFile(file, 'utf8')).replace("'./order-view.mjs'", `'./order-view.mjs?v=${assetVersion}'`).replace("'./club-account.mjs'", `'./club-account.mjs?v=${assetVersion}'`).replace("'./funnel.mjs'", `'./funnel.mjs?v=${assetVersion}'`));
 }
 const appPath = resolve(output, 'assets/app.js');
-await writeFile(appPath, (await readFile(appPath, 'utf8')).replace("import('/assets/funnel.mjs')", `import('/assets/funnel.mjs?v=${assetVersion}')`));
+await writeFile(appPath, (await readFile(appPath, 'utf8')).replace("import('/assets/funnel.mjs')", `import('/assets/funnel.mjs?v=${assetVersion}')`).replace("import('/assets/club-invite.mjs')", `import('/assets/club-invite.mjs?v=${assetVersion}')`));
 
 console.log(`Built static storefront in ${output}`);

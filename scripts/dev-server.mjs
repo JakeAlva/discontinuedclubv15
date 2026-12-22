@@ -16,6 +16,7 @@ const port = Number(process.env.PORT || 4173);
 process.env.PUBLIC_SITE_URL = process.env.LOCAL_SITE_URL || `http://${host}:${port}`;
 
 const functions = new Map([
+  ['/.netlify/functions/club', '../netlify/functions/club.mjs'],
   ['/.netlify/functions/account-config', '../netlify/functions/account-config.mjs'],
   ['/.netlify/functions/customer-orders', '../netlify/functions/customer-orders.mjs'],
   ['/.netlify/functions/order-admin', '../netlify/functions/order-admin.mjs'],

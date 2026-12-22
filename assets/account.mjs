@@ -1,4 +1,5 @@
 import { renderOrder, node } from './order-view.mjs';
+import { connectClub, resetClub, refreshClub } from './club-account.mjs';
 
 const status = document.querySelector('#account-status');
 const history = document.querySelector('#account-history');
@@ -31,8 +32,13 @@ async function loadOrders(append = false) {
     if (!response.ok) throw new Error(data.error || 'Orders could not load.');
     if (current !== generation) return;
     document.querySelector('#account-email').textContent = data.email;
+    document.querySelector('#club-order-count').textContent = data.total;
+    document.querySelector('#club-shipped-count').textContent = data.summary?.shipped ?? '\u2014';
     for (const order of data.orders) list.append(renderOrder(order));
-    if (!data.total) list.append(node('p', 'No website orders are linked to this verified email yet. Recent payments can take a moment to appear; contact us if an older order is missing.', 'orders-muted'));
+    if (!data.total) {
+      const empty = node('div', undefined, 'club-empty'); empty.append(node('h3', 'Your next find starts here.'), node('p', 'No website orders are linked to this verified email yet. Recent payments can take a moment to appear. Used another email at checkout? Sign in with that verified email to see those orders.'));
+      const shop = node('a', 'Explore the shop', 'btn btn-dark'); shop.href = '/out-now.html'; empty.append(shop); list.append(empty);
+    }
     offset = data.nextOffset;
     more.hidden = offset === null;
     status.textContent = '';
@@ -47,6 +53,7 @@ function sessionChanged() {
   const id = clerk.session?.id || null;
   if (id === sessionId && history.hidden === !id) return;
   sessionId = id; generation++; busy = false;
+  resetClub();
   list.replaceChildren(); document.querySelector('#account-email').textContent = '';
   history.hidden = !id; login.hidden = Boolean(id); more.hidden = true;
   status.textContent = '';
@@ -55,18 +62,22 @@ function sessionChanged() {
   clerk.unmountUserButton(document.querySelector('#account-user'));
   if (id) {
     clerk.mountUserButton(document.querySelector('#account-user'));
+    connectClub(clerk);
     loadOrders();
   } else {
-    const options = { routing: 'hash', forceRedirectUrl: '/account.html', signInUrl: '/account.html', signUpUrl: '/account.html?signup=1', signInForceRedirectUrl: '/account.html', signUpForceRedirectUrl: '/account.html' };
+    const destination = new URLSearchParams(location.search).has('checkout') ? '/account.html?checkout=1' : '/account.html';
+    let emailAddress = '';
+    try { emailAddress = sessionStorage.getItem('dc_club_signup_email') || ''; } catch { /* Optional signup prefill. */ }
+    const options = { routing: 'hash', forceRedirectUrl: destination, signInUrl: destination, signUpUrl: '/account.html?signup=1' + (destination.includes('checkout') ? '&checkout=1' : ''), signInForceRedirectUrl: destination, signUpForceRedirectUrl: destination, initialValues: { emailAddress }, appearance: { variables: { colorPrimary: '#253b27', borderRadius: '6px', fontFamily: 'Inter, Arial, sans-serif' } } };
     if (new URLSearchParams(location.search).has('signup')) clerk.mountSignUp(document.querySelector('#account-auth'), options);
     else clerk.mountSignIn(document.querySelector('#account-auth'), options);
   }
 }
 
-document.querySelector('#account-refresh').addEventListener('click', () => loadOrders());
+document.querySelector('#account-refresh').addEventListener('click', () => { loadOrders(); refreshClub(); });
 more.addEventListener('click', () => loadOrders(true));
 document.querySelector('#account-signout').addEventListener('click', async () => {
-  generation++; list.replaceChildren(); history.hidden = true;
+  generation++; resetClub(); list.replaceChildren(); history.hidden = true;
   await clerk.signOut({ redirectUrl: '/account.html' });
 });
 window.addEventListener('pagehide', () => { generation++; list.replaceChildren(); });

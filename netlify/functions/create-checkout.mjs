@@ -113,6 +113,9 @@ export default async (request, context) => {
 
     const listingIds = lines.map(({ item }) => item.id).join(',');
     const origin = checkoutOrigin(request);
+    const member = payload.member === true
+      ? await (await import('../../lib/club-runtime.mjs')).prepareMemberCheckout(request, context, stripe, lines, pricesByLookup, payload.useReward !== false, payload.expectedReward)
+      : null;
     const sessionParams = {
       mode: 'payment',
       line_items: lineItems,
@@ -140,9 +143,15 @@ export default async (request, context) => {
       payment_intent_data: { metadata: { source: 'discontinuedclub.com', listing_ids: listingIds, shipping_tier: shippingTier } },
       custom_text: { shipping_address: { message: `Shipping is weight-based below a ${shippingThresholdLabel} item subtotal. ${shippingThresholdLabel}+ ships free, before tax. Change quantities in the website cart to recalculate shipping. Orders before 12 PM Central are prepared for same-day drop-off whenever possible.` } }
     };
+    if (member) {
+      delete sessionParams.customer_creation;
+      sessionParams.customer = member.customer;
+      sessionParams.customer_update = { shipping: 'auto', address: 'auto' };
+      sessionParams.cancel_url = `${origin}/account.html?checkout=1`;
+    }
     const session = preorder
-      ? await openPreorderCheckout(stripe, preorderInventory(context), preorder, sessionParams)
-      : await stripe.checkout.sessions.create(sessionParams);
+      ? await openPreorderCheckout(stripe, preorderInventory(context), preorder, sessionParams, member?.open)
+      : member ? await member.open(sessionParams) : await stripe.checkout.sessions.create(sessionParams);
 
     if (attribution.dc_journey && session.livemode === true) {
       try {
@@ -151,7 +160,8 @@ export default async (request, context) => {
     }
     return json({ url: session.url });
   } catch (error) {
-    console.error('Checkout error', error);
+    console.error('Checkout error', error?.name || 'Error');
+    if (error.name === 'OrderError' || (Number.isInteger(error.status) && error.status >= 400 && error.status < 600)) return json({ error: error.message }, error.status);
     const message = error instanceof SyntaxError ? 'Your cart could not be read.' : error.message;
     const knownCartError = /cart|product|quantity|available|pricing|inventory|sold out/i.test(message);
     return json({ error: knownCartError ? message : 'Stripe could not open checkout. Please try again.' }, knownCartError ? 400 : 500);

@@ -168,6 +168,15 @@ test('returning from checkout expires only the matching unpaid reservation', asy
   await assert.rejects(f.inventory.cancel(item, 'another-reservation', f.stripe), /not found/);
 });
 
+test('Club rejection before session creation releases its unused preorder reservation', async () => {
+  const f = fixture();
+  const rejectBeforeCheckout = async () => { throw Object.assign(new Error('Reward already open'), { checkoutNotCreated: true }); };
+  await assert.rejects(openPreorderCheckout(f.stripe, f.inventory, { item, quantity: 1 }, {
+    cancel_url: 'https://discontinuedclub.com/out-now.html', metadata: {}, shipping_options: [{ shipping_rate_data: {} }]
+  }, rejectBeforeCheckout));
+  assert.equal(await f.inventory.available(item, f.stripe), 12);
+});
+
 test('paid, processing and raced payments cannot be released by the return page', async () => {
   for (const state of ['paid', 'processing', 'raced']) {
     const f = fixture();

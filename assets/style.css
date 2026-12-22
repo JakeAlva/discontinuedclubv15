@@ -1388,3 +1388,19 @@ footer { padding: 0 0 34px; background: var(--ink); color: #fff; }
   .funnel-stages { grid-template-columns: 1fr; }
   .funnel-toolbar label { display: grid; gap: 6px; width: 100%; }
 }
+
+.cart-club-link { display:grid; gap:5px; padding:14px 0; margin:8px 0 14px; border-block:1px solid var(--line); font-size:13px; }
+.cart-club-link span { color:var(--muted); font-size:12px; line-height:1.5; }
+.club-invite { position:fixed; bottom:22px; left:22px; z-index:150; width:min(380px,calc(100% - 32px)); max-height:calc(100dvh - 48px); overflow:auto; padding:26px; border:1px solid #b9bfb6; border-top:4px solid var(--acid); border-radius:6px; background:#fff; box-shadow:0 12px 40px #11131126; color:var(--ink); }
+.club-invite-close { position:absolute; right:12px; top:12px; width:34px; height:34px; }
+.club-invite-mark { width:48px; height:48px; object-fit:contain; margin-bottom:12px; }
+.club-invite .club-invite-kicker { font-size:11px; font-weight:700; color:#47523c; margin:0 0 8px; }
+.club-invite h2 { font-size:25px; line-height:1.25; letter-spacing:0; margin:0 0 12px; }
+.club-invite p { font-size:13px; line-height:1.6; color:var(--muted); margin:0 0 16px; }
+.club-invite form { display:grid; gap:8px; }.club-invite label { font-size:12px; font-weight:650; }
+.club-invite input { width:100%; min-width:0; font:inherit; font-size:16px; padding:12px; border:1px solid var(--line-dark); border-radius:4px; }
+.club-invite small { display:block; font-size:10px; line-height:1.65; color:var(--muted); margin-top:12px; }
+.club-invite small a { text-decoration:underline; }
+.club-invite-signin { display:block; margin-top:12px; font-size:12px; text-decoration:underline; }
+.cart-open .club-invite, .menu-open .club-invite { display:none; }
+@media(max-width:600px) { .club-invite { left:16px; bottom:16px; padding:22px; } .club-invite-mark { display:none; } }

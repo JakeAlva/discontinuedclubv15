@@ -105,6 +105,7 @@ async function storefront(initialCart = []) {
     DC_CATALOG: [item, otherItem], DC_STORE_CONFIG: { directCheckoutEnabled: true },
     location: { pathname: '/', search: '' },
     addEventListener: (event, fn) => listeners.set(event, fn),
+    dispatchEvent: (event) => listeners.get(event.type)?.(event),
     setInterval: (fn, ms) => intervals.push({ fn, ms })
   };
   const context = vm.createContext({ window, document, Intl, URLSearchParams, Event, AbortSignal,
